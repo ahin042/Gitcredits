@@ -36,3 +36,29 @@
   font-weight: 500;
   animation: rise 500ms ease-out 1750ms backwards;
 }
+
+/* 휴대폰에서는 그래프를 설명 아래에 둔다 */
+@media (width < 900px) {
+  .twist-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-content: start;
+    padding-top: 32px;
+  }
+
+  .twist-text {
+    padding-top: 0;
+  }
+
+  .twist-page h1 {
+    font-size: min(48px, 8.8vw);
+  }
+
+  .twist-value {
+    font-size: min(160px, 38vw, 82vw / var(--value-width));
+  }
+
+  .twist-detail {
+    font-size: 17px;
+  }
+}
