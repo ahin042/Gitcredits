@@ -1,5 +1,6 @@
 import type { Credits } from '../../api/types.ts'
 import { count } from '../../text/format.ts'
+import { RisingText } from '../../text/RisingText.tsx'
 import { LEGEND } from './cellLevel.ts'
 import { ShareTable } from './ShareTable.tsx'
 import './SharePage.css'
@@ -9,7 +10,9 @@ export function SharePage({ credits }: { credits: Credits }) {
   const unit = periods[0].endsWith('월') ? '월' : '주차'
   return (
     <main className="share-page">
-      <h1>누가 몇 {unit}에 나왔는지 보면</h1>
+      <h1>
+        <RisingText lines={[`누가 몇 ${unit}에 나왔는지 보면`]} durationMs={800} />
+      </h1>
       <ShareTable cast={cast} periods={periods} />
       <div className="share-notes">
         <ul>

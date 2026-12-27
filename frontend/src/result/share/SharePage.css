@@ -4,6 +4,8 @@
 }
 
 .share-page h1 {
+  --rise: 40px;
+
   margin-bottom: min(41px, 5dvh);
   font-size: clamp(32px, 3.75vw, 48px);
   font-weight: 700;
@@ -18,6 +20,7 @@
   margin: 18px 0 0 180px;
   color: var(--theme-muted);
   font-size: 14px;
+  animation: fade 350ms ease-out 2200ms backwards;
 }
 
 .share-notes ul {
