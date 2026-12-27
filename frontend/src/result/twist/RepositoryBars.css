@@ -1,0 +1,46 @@
+.repository-bars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: min(43px, 5.4dvh);
+  margin: min(46px, 5.7dvh) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.repository-name {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+/* 긴 저장소 이름은 뒤를 …로 줄인다 */
+.repository-name strong {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 24px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.repository-name span {
+  flex: none;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.repository-bar {
+  height: 44px;
+  margin: 8px 0 6px;
+  background: var(--theme-rule);
+}
+
+.repository-bar div {
+  height: 100%;
+  background: var(--theme-icon);
+}
+
+.repository-count {
+  font-size: 15px;
+}
