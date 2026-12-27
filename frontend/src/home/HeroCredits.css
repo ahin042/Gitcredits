@@ -5,12 +5,17 @@
   overflow: hidden;
 }
 
+/* 화면 아래에서 3.4초 동안 올라온다 */
 .hero-credits ul {
+  --roll-from: max(92.5dvh, 592px);
+  --roll-slow: 60px;
+
   display: grid;
   gap: min(44px, 5.5dvh);
   margin: 0;
   padding: 0;
   list-style: none;
+  animation: roll 3400ms 300ms backwards;
 }
 
 .hero-credits li {
