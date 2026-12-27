@@ -1,0 +1,18 @@
+.rising-text-label {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+/* 글자를 나눠도 단어 가운데에서 줄이 바뀌지 않게 한다 */
+.rising-text {
+  white-space: nowrap;
+}
+
+/* 올라오는 거리 --rise는 글자 크기에 맞춰 쓰는 곳에서 정한다 */
+.rising-text span {
+  display: inline-block;
+  animation: rise var(--letter-duration) ease-out calc(var(--step) * var(--index)) backwards;
+}
