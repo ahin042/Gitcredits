@@ -14,7 +14,10 @@ final class CommitCleaner {
     private static final String BOT_MARK = "[bot]";
     // [bot] 표시 없이 커밋을 남기는 자동화 계정
     private static final Set<String> BOT_NAMES = Set.of(
-            "actions-user", "dependabot", "github-actions", "renovate", "renovate-bot", "semantic-release-bot");
+            "actions-user", "cursor agent", "cursoragent", "dependabot", "github-actions", "renovate", "renovate-bot",
+            "semantic-release-bot");
+    // 사람 이름과 겹칠 수 있는 자동화 계정은 이메일로 알아본다
+    private static final Set<String> BOT_EMAILS = Set.of("cursoragent@cursor.com", "noreply@anthropic.com");
 
     private record Key(String author, Instant authoredAt, String title) {
     }
@@ -36,7 +39,11 @@ final class CommitCleaner {
     private static boolean isBot(Author author) {
         return isBotName(author.login())
                 || isBotName(author.gitName())
-                || author.email() != null && lower(author.email()).contains(BOT_MARK + "@");
+                || author.email() != null && isBotEmail(lower(author.email()));
+    }
+
+    private static boolean isBotEmail(String email) {
+        return email.contains(BOT_MARK + "@") || BOT_EMAILS.contains(email);
     }
 
     private static boolean isBotName(String name) {
