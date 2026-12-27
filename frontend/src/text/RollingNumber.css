@@ -1,0 +1,41 @@
+.rolling-number-label {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+/* 멈춘 숫자가 투명하게 자리를 잡고, 그 위로 숫자 줄이 지나간다. 위아래만 한 줄 높이로 잘라 낸다 */
+.rolling-digit {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0 -0.1em);
+  -webkit-text-fill-color: transparent;
+}
+
+.rolling-strip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  -webkit-text-fill-color: currentcolor;
+  animation: roll-digit 1260ms cubic-bezier(0.2, 0.72, 0.24, 1) calc(var(--roll-delay, 0ms) + var(--index) * 120ms)
+    backwards;
+}
+
+.rolling-strip span {
+  display: block;
+}
+
+.rolling-unit {
+  --rise: 40px;
+
+  display: inline-block;
+  animation: rise 500ms ease-out calc(var(--roll-delay, 0ms) + 900ms) backwards;
+}
+
+@keyframes roll-digit {
+  from {
+    translate: 0 calc(var(--rows) * 1lh);
+  }
+}
