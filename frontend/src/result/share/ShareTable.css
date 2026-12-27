@@ -1,0 +1,67 @@
+/* 기간이 짧아도 칸이 지나치게 넓어지지 않게 한다 */
+.share-table {
+  width: min(100%, 180px + var(--share-periods) * 124px);
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.share-table th,
+.share-table td {
+  padding: 0 0 6px 4px;
+}
+
+.share-table tr > :first-child {
+  width: 176px;
+  padding-left: 0;
+}
+
+.share-table tbody th {
+  text-align: left;
+}
+
+.share-name {
+  display: block;
+  padding-right: 12px;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-count {
+  display: block;
+  color: var(--theme-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* 칸 사이를 여백으로 띄우려고 배경은 안쪽에만 칠한다 */
+.share-table tbody td {
+  height: clamp(42px, 6.75dvh, 54px);
+  background: var(--color-cell-0) content-box;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.share-table tbody td[data-level='1'] {
+  background-color: var(--color-cell-1);
+}
+
+.share-table tbody td[data-level='2'] {
+  background-color: var(--color-cell-2);
+}
+
+.share-table tbody td[data-level='3'] {
+  background-color: var(--color-cell-3);
+  color: var(--color-yellow);
+}
+
+.share-table tfoot th {
+  color: var(--theme-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
