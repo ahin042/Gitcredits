@@ -27,3 +27,10 @@
   color: var(--theme-fg);
   font-weight: 600;
 }
+
+/* 리포트의 티켓과 왼쪽을 맞춘다 */
+.screen-note {
+  width: min(480px, 100%);
+  color: var(--theme-muted);
+  font-size: 14px;
+}
