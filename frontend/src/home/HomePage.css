@@ -117,3 +117,40 @@
   color: var(--theme-muted);
   font-size: 14px;
 }
+
+/* 휴대폰에서는 예시 크레딧을 소개 아래에 둔다 */
+@media (width < 900px) {
+  .home {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .home-main {
+    padding-top: 40px;
+  }
+
+  .home-title {
+    font-size: min(84px, 17vw);
+  }
+
+  .home-description {
+    margin-top: 20px;
+    font-size: 16px;
+  }
+
+  .home-form {
+    height: 56px;
+    margin-top: 32px;
+  }
+
+  .home-form input {
+    padding: 0 16px;
+    font-size: 16px;
+  }
+
+  .home-footer {
+    padding-bottom: 32px;
+  }
+}
