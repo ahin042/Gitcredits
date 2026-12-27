@@ -1,0 +1,8 @@
+.hidden-name {
+  margin-right: 6px;
+  padding: 0 10px;
+  border: 0;
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  font-weight: 600;
+}
