@@ -1,0 +1,29 @@
+.hero-receipt {
+  display: grid;
+  place-content: center;
+  grid-template-columns: min(400px, 100% - 48px);
+  overflow: hidden;
+}
+
+/* 화면 위에서 끊기며 나오고, 다 나오면 살짝 흔들린다 */
+.hero-receipt .receipt {
+  --print-from: min(-97.5dvh, -100% - 60px);
+
+  animation:
+    receipt-print 2080ms ease-out 900ms backwards,
+    receipt-shake 420ms ease-out 3000ms;
+}
+
+/* 낮은 화면에서도 영수증 끝까지 보이게 줄인다 */
+@media (width >= 900px) and (height < 720px) {
+  .hero-receipt .receipt {
+    scale: 0.88;
+  }
+}
+
+@media (width < 900px) {
+  .hero-receipt {
+    grid-template-columns: min(400px, 100%);
+    padding: 40px var(--page-padding);
+  }
+}
