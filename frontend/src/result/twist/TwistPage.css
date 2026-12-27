@@ -1,0 +1,34 @@
+.twist-page {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) min(456px, 36vw);
+  gap: 0 32px;
+  align-items: start;
+  padding: 33px var(--page-padding) 24px;
+}
+
+.twist-text {
+  padding-top: 8px;
+}
+
+.twist-page h1 {
+  font-size: clamp(32px, 3.75vw, 48px);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+/* 숫자가 길어도 그래프에 닿지 않고, 낮은 화면에서도 설명까지 한 번에 보이는 크기 */
+.twist-value {
+  margin: 10px 0;
+  color: var(--theme-icon);
+  font-size: clamp(72px, min(45vw / var(--value-width), 30dvh), 240px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.twist-detail {
+  font-size: 22px;
+  font-weight: 500;
+}
