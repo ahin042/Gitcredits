@@ -39,7 +39,6 @@ export function ReceiptPage({ target, view, credits, names }: ReceiptPageProps) 
           hidden={hidden}
           me={me}
           names={names}
-          rows={content.rows.slice(0, names.length)}
           // 고를 때마다 뒤로 가기가 쌓이지 않게 지금 주소를 바꾼다
           onChange={(next) => window.location.replace(resultPath(target, 'receipt', next))}
         />
