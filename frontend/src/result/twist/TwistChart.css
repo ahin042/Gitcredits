@@ -1,3 +1,14 @@
+/* 첫 막대부터 차례로 자라고, 강조한 막대는 마지막에 솟는다 */
+:is(.twist-chart, .twist-list) li {
+  --bar-delay: calc(500ms + var(--index) * min(50ms, 800ms / var(--bars)));
+  --bar-motion: 350ms ease-out;
+}
+
+:is(.twist-chart, .twist-list) [data-highlighted='true'] {
+  --bar-delay: 1500ms;
+  --bar-motion: 700ms cubic-bezier(0.2, 0.72, 0.24, 1);
+}
+
 .twist-chart {
   display: grid;
   /* 막대가 몇 개 없어도 지나치게 넓어지지 않게 한다 */
@@ -23,21 +34,38 @@
 .twist-bar {
   position: relative;
   align-self: end;
-  background: var(--theme-rule);
 }
 
-[data-highlighted='true'] .twist-bar {
+/* 위에 쓴 숫자는 잘리지 않게 막대만 따로 그린다 */
+.twist-bar::before {
+  position: absolute;
+  inset: 0;
+  background: var(--theme-rule);
+  content: '';
+  animation: grow var(--bar-motion) var(--bar-delay) backwards;
+}
+
+[data-highlighted='true'] .twist-bar::before {
   background: var(--theme-icon);
 }
 
+/* 막대보다 넓은 숫자도 가운데에 온다 */
 .twist-count {
+  --rise: 16px;
+
   position: absolute;
+  right: -24px;
   bottom: 100%;
-  left: 50%;
+  left: -24px;
   margin-bottom: 4px;
   font-size: 16px;
   font-weight: 600;
-  translate: -50%;
+  text-align: center;
+  animation: rise 400ms ease-out calc(var(--bar-delay) + 250ms) backwards;
+}
+
+[data-highlighted='true'] .twist-count {
+  animation-delay: 2100ms;
 }
 
 /* 숫자를 하나만 쓸 때는 강조한 막대와 같은 색으로 크게 쓴다 */
@@ -56,6 +84,7 @@
   font-size: 15px;
   text-overflow: ellipsis;
   white-space: nowrap;
+  animation: fade 350ms ease-out 400ms backwards;
 }
 
 [data-dense='true'] .twist-label {
@@ -85,6 +114,8 @@
 }
 
 .twist-list li {
+  --rise: 14px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -92,12 +123,16 @@
   padding: 0 20px;
   background: var(--twist-row);
   font-size: 18px;
+  animation: rise var(--bar-motion) var(--bar-delay) backwards;
 }
 
 .twist-list [data-highlighted='true'] {
+  --grow-from: inset(0 100% 0 0);
+
   background: var(--color-yellow);
   color: var(--color-ink);
   font-weight: 600;
+  animation-name: grow;
 }
 
 .twist-list[data-dense='true'] {
