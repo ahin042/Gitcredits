@@ -1,6 +1,7 @@
 package com.gitcredits.commit;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
@@ -34,5 +35,9 @@ public record CommitRecord(String repository, Author author, Instant authoredAt,
 
     public LocalDateTime koreanTime() {
         return LocalDateTime.ofInstant(authoredAt, KOREA);
+    }
+
+    public LocalDate koreanDate() {
+        return koreanTime().toLocalDate();
     }
 }
