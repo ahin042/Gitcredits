@@ -1,0 +1,68 @@
+/* 리포트를 A4 한 장에 담는다. 여백을 0으로 두어 브라우저가 넣는 날짜와 주소도 없앤다 */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  .result:has(.report-page) {
+    --page-padding: 56px;
+
+    min-height: 0;
+    print-color-adjust: exact;
+  }
+
+  .report-page {
+    display: block;
+    flex: none;
+    padding-bottom: 0;
+  }
+
+  .report-summary {
+    padding-top: 28px;
+  }
+
+  .report-genre {
+    min-height: 0;
+  }
+
+  .report-page h1 {
+    font-size: 90px;
+  }
+
+  .report-lines {
+    font-size: 22px;
+  }
+
+  .report-page dl {
+    margin-top: 28px;
+    border-bottom: 1px solid var(--theme-rule);
+  }
+
+  .report-page .report-ticket {
+    margin-top: 32px;
+    padding-top: 0;
+    break-inside: avoid;
+  }
+
+  .report-page .ticket {
+    --ticket-row: 34px;
+  }
+
+  /* 공용 스타일보다 앞서도록 .result를 함께 쓴다 */
+  .result .screen-nav {
+    min-height: 0;
+    padding-top: 20px;
+    padding-bottom: 0;
+  }
+
+  .result .screen-note {
+    width: 100%;
+  }
+
+  .result .report-actions,
+  .result .text-link,
+  .result .screen-tabs {
+    display: none;
+  }
+}
