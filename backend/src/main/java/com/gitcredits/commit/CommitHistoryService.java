@@ -19,11 +19,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class CommitHistoryService {
 
-    static final int MAX_COMMITS = 3_000;
+    static final int MAX_COMMITS = 10_000;
+    // 저장소를 모두 합쳐 동시에 받을 쪽 수. 두 사람이 함께 조회해도 GitHub의 동시 요청 한도인 100개를 넘지 않는다
+    private static final int MAX_PARALLEL_PAGES = 50;
     // 병합과 봇 커밋이 대부분인 저장소를 끝없이 넘기지 않도록 막는다
     static final int MAX_ROUNDS = 30;
 
-    // 세기로 한 커밋을 최신 것부터 담는다. owner는 GitHub에 적힌 대소문자를 따르고, limited는 3,000개를 넘어 오래된 커밋을 뺐는지 여부다
+    // 세기로 한 커밋을 최신 것부터 담는다. owner는 GitHub에 적힌 대소문자를 따르고, limited는 10,000개를 넘어 오래된 커밋을 뺐는지 여부다
     public record CommitHistory(String owner, List<CommitRecord> commits, boolean limited) {
 
         public CommitHistory {
@@ -58,7 +60,7 @@ public class CommitHistoryService {
                 repositories.getFirst().owner(), limited ? commits.subList(0, MAX_COMMITS) : commits, limited);
     }
 
-    // 저장소마다 몇 쪽씩 동시에 넘기다가, 남은 쪽에 최신 3,000개에 들 커밋이 없으면 멈춘다
+    // 저장소마다 몇 쪽씩 동시에 넘기다가, 남은 쪽에 최신 10,000개에 들 커밋이 없으면 멈춘다
     private List<CommitRecord> collect(List<Source> sources, Instant since, Instant now) {
         List<CommitRecord> commits = List.of();
         List<Source> remaining = sources;
@@ -78,8 +80,10 @@ public class CommitHistoryService {
     }
 
     private void fetchNext(List<Source> sources, Instant since) {
+        int pagesPerSource = MAX_PARALLEL_PAGES / sources.size();
         List<List<CompletableFuture<CommitClient.Page>>> pages = sources.stream()
                 .map(source -> source.nextCursors.stream()
+                        .limit(pagesPerSource)
                         .map(cursor -> CompletableFuture.supplyAsync(
                                 () -> commitClient.fetch(source.repository, since, cursor.orElse(null)), executor))
                         .toList())
