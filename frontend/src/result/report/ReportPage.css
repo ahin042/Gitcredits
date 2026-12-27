@@ -20,19 +20,24 @@
 .report-heading {
   color: var(--theme-muted);
   font-size: 20px;
+  animation: fade 350ms ease-out 100ms backwards;
 }
 
+/* 글자 가운데를 기준으로 도장처럼 찍히게 너비를 글자에 맞춘다 */
 .report-page h1 {
+  width: fit-content;
   font-size: clamp(56px, min(36vw / var(--title-width), 20dvh), 160px);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.04em;
   white-space: nowrap;
+  animation: stamp 400ms 350ms backwards;
 }
 
 .report-lines {
   font-size: clamp(20px, 2.03vw, 26px);
   font-weight: 500;
+  animation: rise 500ms ease-out 850ms backwards;
 }
 
 .report-page dl {
@@ -45,6 +50,7 @@
   justify-content: space-between;
   padding: 13px 0;
   border-top: 1px solid var(--theme-rule);
+  animation: rise 400ms ease-out calc(1050ms + var(--index) * 120ms) backwards;
 }
 
 .report-page dt {
@@ -68,6 +74,11 @@
   grid-template-columns: minmax(0, 328fr) minmax(0, 140fr);
   gap: 12px;
   margin: 18px 0 12px;
+  animation: rise 500ms ease-out 2300ms backwards;
+}
+
+.report-ticket .text-link {
+  animation: fade 350ms ease-out 2500ms backwards;
 }
 
 .report-actions .button {
