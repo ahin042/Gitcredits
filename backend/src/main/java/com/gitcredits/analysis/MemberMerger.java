@@ -13,12 +13,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 // 컴퓨터마다 이름과 이메일이 달라도 같은 사람이면 하나로 묶는다. 계정, 이메일, 이름 순서로 비교한다
 public final class MemberMerger {
 
     private static final String UNKNOWN_NAME = "이름 없음";
+    private static final Pattern NAME_SEPARATOR = Pattern.compile("[\\s._,-]+");
 
     private MemberMerger() {
     }
@@ -87,6 +89,23 @@ public final class MemberMerger {
         return remaining;
     }
 
+    // "Haru Kim", "KIM HARU", "Kim Ha-ru"처럼 성의 자리와 띄어쓰기가 달라도 같은 이름으로 본다
+    private static Stream<String> nameKeys(String name) {
+        List<String> words = Stream.of(NAME_SEPARATOR.split(normalize(name)))
+                .filter(word -> !word.isEmpty())
+                .toList();
+        if (words.size() < 2) {
+            return Stream.of(words.isEmpty() ? normalize(name) : words.getFirst());
+        }
+        String first = words.getFirst();
+        String last = words.getLast();
+        String joined = String.join("", words);
+        return Stream.of(
+                joined,
+                joined.substring(first.length()) + first,
+                last + joined.substring(0, joined.length() - last.length()));
+    }
+
     private static String normalize(String value) {
         return value.toLowerCase(Locale.ROOT);
     }
@@ -105,7 +124,7 @@ public final class MemberMerger {
             }
             Stream.of(author.gitName(), author.profileName(), author.login())
                     .filter(Objects::nonNull)
-                    .map(MemberMerger::normalize)
+                    .flatMap(MemberMerger::nameKeys)
                     .forEach(names::add);
         }
 
