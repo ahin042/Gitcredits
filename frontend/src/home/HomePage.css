@@ -118,7 +118,7 @@
   font-size: 14px;
 }
 
-/* 휴대폰에서는 예시 크레딧을 소개 아래에 둔다 */
+/* 휴대폰에서는 예시 영수증을 소개 아래에 둔다 */
 @media (width < 900px) {
   .home {
     grid-template-rows: auto 1fr;

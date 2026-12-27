@@ -5,7 +5,7 @@ import { resultPath, SAMPLE } from '../routing/route.ts'
 import { RisingText } from '../text/RisingText.tsx'
 import { Button } from '../ui/Button.tsx'
 import { TextLink } from '../ui/TextLink.tsx'
-import { HeroCredits } from './HeroCredits.tsx'
+import { HeroReceipt } from './HeroReceipt.tsx'
 import { parseRepositoryInput } from './repositoryInput.ts'
 import { useOpenCredits } from './useOpenCredits.ts'
 import './HomePage.css'
@@ -69,7 +69,7 @@ export function HomePage() {
         </main>
         <footer className="home-footer">공개된 저장소만 사용하며, 로그인은 필요 없습니다.</footer>
       </div>
-      <HeroCredits />
+      <HeroReceipt />
     </div>
   )
 }
