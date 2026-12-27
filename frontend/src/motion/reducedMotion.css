@@ -1,0 +1,35 @@
+/* 기기에서 동작 줄이기를 켰으면 움직임을 비워 모든 내용이 처음부터 제자리에 보이게 한다 */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes fade {
+  }
+
+  @keyframes rise {
+  }
+
+  @keyframes roll {
+  }
+
+  @keyframes grow {
+  }
+
+  @keyframes stamp {
+  }
+
+  @keyframes pop {
+  }
+
+  @keyframes roll-digit {
+  }
+
+  @keyframes clapper-clap {
+  }
+
+  @keyframes clapper-knock {
+  }
+
+  @keyframes receipt-print {
+  }
+
+  @keyframes receipt-shake {
+  }
+}
