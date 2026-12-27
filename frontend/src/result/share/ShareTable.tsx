@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { CastMember } from '../../api/types.ts'
+import { indexStyle } from '../../motion/indexStyle.ts'
 import { count } from '../../text/format.ts'
 import { cellLevel } from './cellLevel.ts'
 import './ShareTable.css'
@@ -10,7 +11,7 @@ export function ShareTable({ cast, periods }: { cast: CastMember[]; periods: str
     <table className="share-table" style={{ '--share-periods': periods.length } as CSSProperties}>
       <tbody>
         {cast.map((member, row) => (
-          <tr key={row}>
+          <tr key={row} style={{ '--row': row } as CSSProperties}>
             <th scope="row">
               <span className="share-name" title={member.name}>
                 {member.name}
@@ -18,8 +19,8 @@ export function ShareTable({ cast, periods }: { cast: CastMember[]; periods: str
               <span className="share-count">{count(member.count)}회</span>
             </th>
             {member.counts.map((commits, column) => (
-              <td key={column} data-level={cellLevel(commits)}>
-                {commits > 0 && count(commits)}
+              <td key={column} data-level={cellLevel(commits)} style={indexStyle(column)}>
+                {commits > 0 && <span className="share-commits">{count(commits)}</span>}
               </td>
             ))}
           </tr>

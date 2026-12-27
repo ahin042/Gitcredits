@@ -16,7 +16,10 @@
 }
 
 .share-table tbody th {
+  --rise: 16px;
+
   text-align: left;
+  animation: rise 400ms ease-out calc(300ms + var(--row) * 50ms) backwards;
 }
 
 .share-name {
@@ -45,6 +48,27 @@
   font-size: 16px;
   font-weight: 600;
   text-align: center;
+  animation: fade 400ms ease-out 350ms backwards;
+}
+
+/* 첫 주부터 차례로 채우고, 같은 주에서는 위에서부터 채운다 */
+.share-table tbody td:is([data-level='1'], [data-level='2']) {
+  --cell-delay: calc(500ms + var(--index) * 90ms + var(--row) * 25ms);
+
+  animation: pop 480ms var(--cell-delay) backwards;
+}
+
+/* 가장 바빴던 칸은 다 채운 뒤에 도장처럼 찍는다 */
+.share-table tbody td[data-level='3'] {
+  --cell-delay: calc(2500ms + var(--index) * 30ms);
+  --stamp-from: 1.8;
+  --stamp-press: 0.94;
+
+  animation: stamp 420ms var(--cell-delay) backwards;
+}
+
+.share-commits {
+  animation: fade 250ms ease-out calc(var(--cell-delay) + 180ms) backwards;
 }
 
 .share-table tbody td[data-level='1'] {
