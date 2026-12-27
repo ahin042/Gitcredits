@@ -1,0 +1,53 @@
+.clapper-board .icon {
+  width: min(320px, 25vw);
+  height: auto;
+  /* 막대가 벌어지면 그림 위로 나간다 */
+  overflow: visible;
+  animation: fade 350ms ease-out 100ms backwards;
+}
+
+/* 막대는 몸통과 만나는 왼쪽 끝을 축으로 돈다 */
+.clapper-board .clapper-stick {
+  transform-origin: 5px 19px;
+  animation: clapper-clap 1400ms linear 200ms backwards;
+}
+
+.clapper-board .clapper-body {
+  animation: clapper-knock 270ms ease-out 1030ms backwards;
+}
+
+/* 더 벌어졌다가 1초쯤 몸통에 닿고, 살짝 튀어 제자리로 돌아온다 */
+@keyframes clapper-clap {
+  25% {
+    rotate: -6deg;
+    animation-timing-function: ease-out;
+  }
+
+  50% {
+    rotate: -12deg;
+    animation-timing-function: ease-in;
+  }
+
+  55.7% {
+    rotate: 0deg;
+    animation-timing-function: linear;
+  }
+
+  60%,
+  71.4% {
+    rotate: 14deg;
+    animation-timing-function: ease-out;
+  }
+
+  87.1% {
+    rotate: -2deg;
+    animation-timing-function: ease-in-out;
+  }
+}
+
+/* 닫힌 충격으로 몸통이 조금 내려갔다가 올라온다 */
+@keyframes clapper-knock {
+  26% {
+    translate: 0 1.2px;
+  }
+}
