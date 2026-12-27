@@ -1,0 +1,49 @@
+.share-page {
+  flex: 1;
+  padding: 17px var(--page-padding) 24px;
+}
+
+.share-page h1 {
+  margin-bottom: min(41px, 5dvh);
+  font-size: clamp(32px, 3.75vw, 48px);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+/* 범례는 이름 칸을 지나 첫 칸 아래에서 시작한다 */
+.share-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 18px 0 0 180px;
+  color: var(--theme-muted);
+  font-size: 14px;
+}
+
+.share-notes ul {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-notes li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.share-color {
+  width: 16px;
+  height: 16px;
+  background: var(--color-cell-1);
+}
+
+.share-color[data-level='2'] {
+  background: var(--color-cell-2);
+}
+
+.share-color[data-level='3'] {
+  background: var(--color-cell-3);
+}
