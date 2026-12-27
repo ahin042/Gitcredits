@@ -50,3 +50,24 @@
 .share-color[data-level='3'] {
   background: var(--color-cell-3);
 }
+
+@media (width < 900px) {
+  .share-page {
+    padding-top: 32px;
+  }
+
+  .share-page h1 {
+    margin-bottom: 24px;
+    font-size: min(48px, 7.2vw);
+  }
+
+  .share-notes {
+    margin-left: 0;
+    font-size: 13px;
+  }
+
+  .share-notes ul {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+}
