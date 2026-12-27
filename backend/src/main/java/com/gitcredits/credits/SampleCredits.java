@@ -19,19 +19,19 @@ final class SampleCredits {
     // 한 주에 이만큼 몰린 작업은 하루에 다 한 것으로 만든다
     private static final int RUSH = 50;
 
-    // 한 사람이 저장소 하나에 매주 남긴 커밋 수
-    private record Scene(String login, String name, String repository, int... weeks) {
+    // 한 사람이 저장소 하나에 매주 남긴 커밋 수. 프로필 이름을 비워 아이디가 보이게 한다
+    private record Scene(String login, String repository, int... weeks) {
     }
 
     private static final List<Scene> SCENES = List.of(
-            new Scene("haru", "김하루", "movie-server", 8, 4, 6, 3, 5, 12, 9, 14, 60, 18, 11, 10),
-            new Scene("haru", "김하루", "movie-app", 0, 0, 3, 5, 4, 8, 10, 9, 7, 12, 8, 6),
-            new Scene("haru", "김하루", "movie-web", 0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0),
-            new Scene("bada", "이바다", "movie-web", 2, 3, 0, 4, 3, 5, 2, 6, 8, 4, 5, 3),
-            new Scene("noeul", "박노을", "movie-web", 0, 2, 1, 0, 3, 2, 4, 0, 6, 5, 2, 4),
-            new Scene("maru", "최마루", "movie-server", 1, 0, 2, 1, 0, 3, 2, 1, 4, 3, 2, 1),
-            new Scene("sol", "정솔", "movie-web", 0, 0, 0, 0, 0, 0, 0, 1, 3, 2, 0, 0),
-            new Scene("byeol", "한별", "movie-web", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2));
+            new Scene("kimharu01", "movie-server", 8, 4, 6, 3, 5, 12, 9, 14, 60, 18, 11, 10),
+            new Scene("kimharu01", "movie-app", 0, 0, 3, 5, 4, 8, 10, 9, 7, 12, 8, 6),
+            new Scene("kimharu01", "movie-web", 0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0),
+            new Scene("leebada02", "movie-web", 2, 3, 0, 4, 3, 5, 2, 6, 8, 4, 5, 3),
+            new Scene("noeul-park", "movie-web", 0, 2, 1, 0, 3, 2, 4, 0, 6, 5, 2, 4),
+            new Scene("choimaru11", "movie-server", 1, 0, 2, 1, 0, 3, 2, 1, 4, 3, 2, 1),
+            new Scene("jeongsol2", "movie-web", 0, 0, 0, 0, 0, 0, 0, 1, 3, 2, 0, 0),
+            new Scene("hanbyeol-kr", "movie-web", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2));
 
     static final CreditsResponse RESPONSE = create();
 
@@ -62,7 +62,7 @@ final class SampleCredits {
         int day = count >= RUSH ? WEEK / 2 : index * WEEK / count;
         return new CommitRecord(
                 scene.repository(),
-                new Author(scene.login(), scene.name(), null, null),
+                new Author(scene.login(), null, null, null),
                 START.plusWeeks(week).plusDays(day).atTime(13 + index % 10, index % 60)
                         .atZone(CommitRecord.KOREA).toInstant(),
                 "작업 " + (index + 1),
