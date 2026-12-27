@@ -8,10 +8,13 @@
 .title-heading {
   font-size: 22px;
   font-weight: 500;
+  animation: rise 500ms ease-out 100ms backwards;
 }
 
 /* 가장 긴 줄이 클래퍼보드에 닿지 않고, 낮은 화면에서도 아래 버튼까지 한 번에 보이는 크기 */
 .title-page h1 {
+  --rise: 90px;
+
   margin: 6px 0;
   font-size: clamp(56px, min(60vw / var(--title-width), 22dvh), 176px);
   font-weight: 700;
@@ -27,12 +30,14 @@
 .title-detail {
   font-size: 24px;
   font-weight: 500;
+  animation: rise 500ms ease-out 1250ms backwards;
 }
 
 .title-limited {
   margin-top: 8px;
   color: var(--theme-muted);
   font-size: 16px;
+  animation: rise 500ms ease-out 1250ms backwards;
 }
 
 .title-clapper {
@@ -41,9 +46,4 @@
 
   flex: none;
   margin: 74px 16px 0 24px;
-}
-
-.title-clapper .icon {
-  width: min(320px, 25vw);
-  height: auto;
 }

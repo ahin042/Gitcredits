@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { Credits } from '../../api/types.ts'
-import { ClapperIcon } from '../../icons/ClapperIcon.tsx'
+import { RisingText } from '../../text/RisingText.tsx'
+import { ClapperBoard } from './ClapperBoard.tsx'
 import { titleContent, titleWidth } from './titleContent.ts'
 import './TitlePage.css'
 
@@ -11,15 +12,13 @@ export function TitlePage({ credits }: { credits: Credits }) {
       <div className="title-text">
         <p className="title-heading">{heading}</p>
         <h1 style={{ '--title-width': titleWidth(lines).toFixed(2) } as CSSProperties}>
-          {lines[0]}
-          <br />
-          {lines[1]}
+          <RisingText lines={lines} durationMs={1000} />
         </h1>
         <p className="title-detail">{detail}</p>
         {credits.limited && <p className="title-limited">최근 3,000개만 셌습니다.</p>}
       </div>
       <div className="title-clapper">
-        <ClapperIcon size={320} />
+        <ClapperBoard />
       </div>
     </main>
   )
