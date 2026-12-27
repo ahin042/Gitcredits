@@ -78,7 +78,8 @@
 }
 
 .receipt-me {
-  max-width: 100%;
+  /* 이름이 길어도 영수증에 붙지 않게 한다 */
+  max-width: min(100%, 240px);
   height: 50px;
   padding: 0 40px 0 16px;
   border: 1px solid var(--theme-fg);
