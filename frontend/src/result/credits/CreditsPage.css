@@ -12,13 +12,17 @@
   clip-path: inset(50%);
 }
 
-/* 이름이 화면 가운데보다 조금 왼쪽에서 시작하게 둔다 */
+/* 이름이 화면 가운데보다 조금 왼쪽에서 시작하게 둔다. 화면 아래에서 3.6초 동안 올라온다 */
 .credits-page ul {
+  --roll-from: 95dvh;
+  --roll-slow: 70px;
+
   display: grid;
   gap: clamp(12px, 2.95dvh, 23.6px);
   margin: 0 0 0 max(0px, 50% - 253px);
   padding: 0;
   list-style: none;
+  animation: roll 3600ms 200ms backwards;
 }
 
 /* 아이콘, 역할, 이름, 커밋 수 */
