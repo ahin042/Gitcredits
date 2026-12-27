@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { Credits } from '../../api/types.ts'
 import { RisingText } from '../../text/RisingText.tsx'
+import { LIMITED_NOTE } from '../limitedNote.ts'
 import { ClapperBoard } from './ClapperBoard.tsx'
 import { titleContent, titleWidth } from './titleContent.ts'
 import './TitlePage.css'
@@ -15,7 +16,7 @@ export function TitlePage({ credits }: { credits: Credits }) {
           <RisingText lines={lines} durationMs={1000} />
         </h1>
         <p className="title-detail">{detail}</p>
-        {credits.limited && <p className="title-limited">최근 3,000개만 셌습니다.</p>}
+        {credits.limited && <p className="title-limited">{LIMITED_NOTE}</p>}
       </div>
       <div className="title-clapper">
         <ClapperBoard />

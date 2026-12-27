@@ -1,5 +1,6 @@
 import type { Credits, Genre } from '../../api/types.ts'
 import { count, monthDay, percent, shorten } from '../../text/format.ts'
+import { LIMITED_NOTE } from '../limitedNote.ts'
 import { latecomerOf } from '../title/titleContent.ts'
 
 export interface ReportContent {
@@ -25,7 +26,7 @@ const BRIEF_PERCENT = 10
 
 export function reportNote({ limited }: Credits): string {
   const note = '커밋 수만 센 결과입니다. 기획, 디자인, 발표는 들어 있지 않습니다.'
-  return limited ? `${note} 최근 3,000개만 셌습니다.` : note
+  return limited ? `${note} ${LIMITED_NOTE}` : note
 }
 
 export function reportContent(credits: Credits): ReportContent {

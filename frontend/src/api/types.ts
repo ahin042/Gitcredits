@@ -80,7 +80,7 @@ export interface Twist {
 
 export interface Credits extends CreditsTarget {
   repositories: RepositoryCount[]
-  // 커밋이 3,000개를 넘어 최신 것만 셌는지
+  // 커밋이 10,000개를 넘어 최신 것만 셌는지
   limited: boolean
   genre: Genre
   total: number

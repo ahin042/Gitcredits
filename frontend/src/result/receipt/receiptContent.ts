@@ -1,6 +1,7 @@
 import type { Credits } from '../../api/types.ts'
 import { count, percent, shorten } from '../../text/format.ts'
 import { ROLE_LABELS } from '../cast.ts'
+import { LIMITED_NOTE } from '../limitedNote.ts'
 import { GENRE_LABELS } from '../report/reportContent.ts'
 
 // 영수증 종이 색
@@ -77,7 +78,7 @@ function genreFees({ genre, cast, twists, activeWeeks }: Credits): ReceiptConten
 function notesOf({ cast, memberCount, limited }: Credits, dense: boolean): string[] {
   const notes = [memberCount === 1 ? '교환할 팀원이 없습니다.' : '단순 변심에 의한 팀원 교환은 불가합니다.']
   if (limited) {
-    return ['최근 3,000개만 셌습니다.', ...notes]
+    return [LIMITED_NOTE, ...notes]
   }
   const extras = cast.filter(({ role }) => role === 'EXTRA').length
   return extras > 0 && !dense ? [`엑스트라 ${extras}명은 서비스로 드렸습니다.`, ...notes] : notes
