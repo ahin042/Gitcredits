@@ -14,17 +14,21 @@
 }
 
 .receipt-page h1 {
+  --rise: 40px;
+
   font-size: clamp(56px, min(8.1vw, 13dvh), 104px);
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.04em;
   white-space: nowrap;
+  animation: rise 600ms ease-out 100ms backwards;
 }
 
 .receipt-guide {
   margin: 24px 0 min(59px, 7dvh);
   color: var(--theme-muted);
   font-size: 20px;
+  animation: rise 500ms ease-out 600ms backwards;
 }
 
 .receipt-actions {
@@ -32,6 +36,7 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 26px;
+  animation: rise 500ms ease-out 2700ms backwards;
 }
 
 /* 복사한 뒤 글자가 바뀌어도 너비는 그대로다 */
@@ -50,4 +55,71 @@
 .receipt-page .receipt {
   align-self: center;
   margin: -47px 40px 24px -40px;
+}
+
+/* 화면 위에서 아홉 번 끊기며 나오고, 다 나오면 살짝 흔들린다 */
+.receipt-page .receipt {
+  --print-from: min(-97.5dvh, -100% - 60px);
+
+  animation:
+    receipt-print 2080ms ease-out 400ms backwards,
+    receipt-shake 420ms ease-out 2500ms;
+}
+
+/* 0.16초 움직이고 0.08초 쉬기를 되풀이한다 */
+@keyframes receipt-print {
+  from {
+    translate: 0 var(--print-from);
+  }
+
+  7.7%,
+  11.5% {
+    translate: 0 calc(var(--print-from) * 8 / 9);
+  }
+
+  19.2%,
+  23.1% {
+    translate: 0 calc(var(--print-from) * 7 / 9);
+  }
+
+  30.8%,
+  34.6% {
+    translate: 0 calc(var(--print-from) * 6 / 9);
+  }
+
+  42.3%,
+  46.2% {
+    translate: 0 calc(var(--print-from) * 5 / 9);
+  }
+
+  53.8%,
+  57.7% {
+    translate: 0 calc(var(--print-from) * 4 / 9);
+  }
+
+  65.4%,
+  69.2% {
+    translate: 0 calc(var(--print-from) * 3 / 9);
+  }
+
+  76.9%,
+  80.8% {
+    translate: 0 calc(var(--print-from) * 2 / 9);
+  }
+
+  88.5%,
+  92.3% {
+    translate: 0 calc(var(--print-from) * 1 / 9);
+  }
+}
+
+@keyframes receipt-shake {
+  28% {
+    rotate: 1.2deg;
+    animation-timing-function: ease-in-out;
+  }
+
+  67% {
+    rotate: -0.5deg;
+  }
 }
