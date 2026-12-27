@@ -53,6 +53,41 @@
 
   .report-page .ticket {
     --ticket-row: 34px;
+    --ticket-hole-top: 179px;
+
+    /* 맥의 미리보기는 구멍을 한쪽만 뚫어서, 종이와 같은 흰색 동그라미를 덧그린다 */
+    mask: none;
+  }
+
+  .report-page .ticket[data-dense='true'] {
+    --ticket-hole-top: 162px;
+  }
+
+  .report-page .ticket::before,
+  .report-page .ticket::after {
+    position: absolute;
+    top: calc(var(--ticket-hole-top) - var(--ticket-hole));
+    width: var(--ticket-hole);
+    height: calc(var(--ticket-hole) * 2);
+    background: var(--color-white);
+    content: '';
+  }
+
+  .report-page .ticket::before {
+    left: 0;
+    border-radius: 0 var(--ticket-hole) var(--ticket-hole) 0;
+  }
+
+  .report-page .ticket::after {
+    right: 0;
+    border-radius: var(--ticket-hole) 0 0 var(--ticket-hole);
+  }
+
+  /* 반복 그라디언트는 간격이 벌어져 보여 테두리로 바꾼다 */
+  .report-page .ticket ul::before {
+    height: 0;
+    border-top: 2px dashed;
+    background: none;
   }
 
   /* 공용 스타일보다 앞서도록 .result를 함께 쓴다 */
