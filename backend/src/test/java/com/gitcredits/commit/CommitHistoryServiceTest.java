@@ -65,6 +65,21 @@ class CommitHistoryServiceTest {
     }
 
     @Test
+    void 저장소가_여럿이면_동시에_받을_쪽을_나눈다() {
+        List<String> cursors = IntStream.rangeClosed(1, 30).mapToObj(i -> "cursor-" + i).toList();
+        when(repositoryClient.find(TEAM)).thenReturn(List.of(MOVIE, TRAILER));
+        when(commitClient.fetch(any(), any(), any())).thenReturn(page(null, commit("movie", 1)));
+        when(commitClient.fetch(MOVIE, SINCE, null)).thenReturn(pageBefore(cursors, commit("movie", 0)));
+        when(commitClient.fetch(TRAILER, SINCE, null)).thenReturn(pageBefore(cursors, commit("trailer", 0)));
+
+        service.load(TEAM, NOW);
+
+        verify(commitClient).fetch(MOVIE, SINCE, "cursor-25");
+        verify(commitClient, never()).fetch(MOVIE, SINCE, "cursor-26");
+        verify(commitClient, never()).fetch(TRAILER, SINCE, "cursor-26");
+    }
+
+    @Test
     void 기간은_한국_날짜로_정한다() {
         when(repositoryClient.find(MOVIE)).thenReturn(List.of(MOVIE));
         when(commitClient.fetch(any(), any(), any())).thenReturn(page(null, commit("movie", 0)));
@@ -88,52 +103,52 @@ class CommitHistoryServiceTest {
     }
 
     @Test
-    void 정확히_3000개면_모두_쓰고_제한_표시를_하지_않는다() {
+    void 정확히_10000개면_모두_쓰고_제한_표시를_하지_않는다() {
         when(repositoryClient.find(MOVIE)).thenReturn(List.of(MOVIE));
-        when(commitClient.fetch(MOVIE, SINCE, null)).thenReturn(page(null, commits("movie", 0, 3_000)));
+        when(commitClient.fetch(MOVIE, SINCE, null)).thenReturn(page(null, commits("movie", 0, 10_000)));
 
         CommitHistory history = service.load(MOVIE, NOW);
 
-        assertThat(history.commits()).hasSize(3_000);
+        assertThat(history.commits()).hasSize(10_000);
         assertThat(history.limited()).isFalse();
     }
 
     @Test
-    void 넘으면_최신_3000개만_쓰고_더_오래된_쪽은_조회하지_않는다() {
+    void 넘으면_최신_10000개만_쓰고_더_오래된_쪽은_조회하지_않는다() {
         when(repositoryClient.find(MOVIE)).thenReturn(List.of(MOVIE));
-        when(commitClient.fetch(MOVIE, SINCE, null)).thenReturn(page("cursor-1", commits("movie", 0, 3_001)));
+        when(commitClient.fetch(MOVIE, SINCE, null)).thenReturn(page("cursor-1", commits("movie", 0, 10_001)));
 
         CommitHistory history = service.load(MOVIE, NOW);
 
-        assertThat(history.commits()).hasSize(3_000).last().isEqualTo(commit("movie", 2_999));
+        assertThat(history.commits()).hasSize(10_000).last().isEqualTo(commit("movie", 9_999));
         assertThat(history.limited()).isTrue();
         verify(commitClient, never()).fetch(MOVIE, SINCE, "cursor-1");
     }
 
     @Test
-    void 이미_3000개를_넘어도_더_최신_커밋이_남은_저장소는_이어서_조회한다() {
+    void 이미_10000개를_넘어도_더_최신_커밋이_남은_저장소는_이어서_조회한다() {
         when(repositoryClient.find(TEAM)).thenReturn(List.of(MOVIE, TRAILER));
-        when(commitClient.fetch(MOVIE, SINCE, null)).thenReturn(page("movie-1", commits("movie", 1_000, 3_001)));
+        when(commitClient.fetch(MOVIE, SINCE, null)).thenReturn(page("movie-1", commits("movie", 1_000, 10_001)));
         when(commitClient.fetch(TRAILER, SINCE, null)).thenReturn(page("trailer-1", commit("trailer", 0)));
         when(commitClient.fetch(TRAILER, SINCE, "trailer-1")).thenReturn(page(null, commit("trailer", 1)));
 
         CommitHistory history = service.load(TEAM, NOW);
 
-        assertThat(history.commits()).hasSize(3_000)
+        assertThat(history.commits()).hasSize(10_000)
                 .startsWith(commit("trailer", 0), commit("trailer", 1), commit("movie", 1_000));
         verify(commitClient, never()).fetch(MOVIE, SINCE, "movie-1");
     }
 
     @Test
-    void 제외한_커밋은_3000개에_넣지_않는다() {
+    void 제외한_커밋은_10000개에_넣지_않는다() {
         var merge = new CommitRecord("movie", HARU, NOW, "Merge branch 'main'", true);
         when(repositoryClient.find(MOVIE)).thenReturn(List.of(MOVIE));
         when(commitClient.fetch(MOVIE, SINCE, null)).thenReturn(page("cursor-1", merge));
-        when(commitClient.fetch(MOVIE, SINCE, "cursor-1")).thenReturn(page(null, commits("movie", 1, 3_000)));
+        when(commitClient.fetch(MOVIE, SINCE, "cursor-1")).thenReturn(page(null, commits("movie", 1, 10_000)));
 
         CommitHistory history = service.load(MOVIE, NOW);
 
-        assertThat(history.commits()).hasSize(3_000).doesNotContain(merge);
+        assertThat(history.commits()).hasSize(10_000).doesNotContain(merge);
         assertThat(history.limited()).isFalse();
     }
 
