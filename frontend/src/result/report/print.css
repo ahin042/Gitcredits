@@ -5,6 +5,12 @@
 }
 
 @media print {
+  /* 움직이는 중에 인쇄해도 다 나온 모습이 찍히게 한다. animation을 없애면 인쇄한 뒤 화면에서 처음부터 다시 재생된다 */
+  *,
+  *::before {
+    animation-delay: -60s !important;
+  }
+
   .result:has(.report-page) {
     --page-padding: 56px;
 
@@ -60,9 +66,15 @@
     width: 100%;
   }
 
-  .result .report-actions,
-  .result .text-link,
   .result .screen-tabs {
     display: none;
+  }
+
+  /* 나타나는 움직임이 있는 요소는 display로 지우면 인쇄한 뒤 다시 재생돼, 자리만 차지하지 않게 숨긴다 */
+  .result .report-actions,
+  .result .text-link {
+    position: absolute;
+    top: 0;
+    visibility: hidden;
   }
 }
