@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { Credits } from '../../api/types.ts'
 import { ExtraIcon } from '../../icons/ExtraIcon.tsx'
+import { indexStyle } from '../../motion/indexStyle.ts'
 import { count, percent, shorten } from '../../text/format.ts'
 import { ROLE_ICONS, ROLE_LABELS } from '../cast.ts'
 import './Ticket.css'
@@ -29,15 +30,15 @@ export function Ticket({ credits }: { credits: Credits }) {
       </p>
       <div className="ticket-bar" aria-hidden="true">
         {cast.map((member, index) => (
-          <span key={index} style={segment(member.count, shadeOf(index, cast.length))} />
+          <span key={index} style={segment(member.count, shadeOf(index, cast.length), index)} />
         ))}
-        {others && <span style={segment(others.count, OTHERS_SHADE)} />}
+        {others && <span style={segment(others.count, OTHERS_SHADE, cast.length)} />}
       </div>
       <ul>
         {cast.map((member, index) => {
           const RoleIcon = ROLE_ICONS[member.role]
           return (
-            <li key={index}>
+            <li key={index} style={indexStyle(index)}>
               <RoleIcon size={26} />
               <span>{ROLE_LABELS[member.role]}</span>
               <strong title={member.name}>{member.name}</strong>
@@ -46,7 +47,7 @@ export function Ticket({ credits }: { credits: Credits }) {
           )
         })}
         {others && (
-          <li>
+          <li style={indexStyle(cast.length)}>
             <ExtraIcon size={26} />
             <span />
             <strong>외 {count(others.members)}명</strong>
@@ -58,8 +59,8 @@ export function Ticket({ credits }: { credits: Credits }) {
   )
 }
 
-function segment(commits: number, background: string): CSSProperties {
-  return { flexGrow: commits, background }
+function segment(commits: number, background: string, index: number): CSSProperties {
+  return { ...indexStyle(index), flexGrow: commits, background }
 }
 
 // 사람이 적으면 색 사이를 건너뛰어 서로 잘 구분되게 한다

@@ -1,9 +1,11 @@
 .ticket {
   --ticket-row: 54px;
   --ticket-hole: 14px;
+  --rise: 40px;
 
   position: relative;
   padding: 30px 36px 28px;
+  animation: rise 600ms ease-out 600ms backwards;
   /* 절취선 양쪽의 구멍은 뒤 배경이 비쳐 보이게 뚫는다 */
   mask:
     radial-gradient(circle var(--ticket-hole) at 0 179px, transparent 98%, #000) left / 51% 100% no-repeat,
@@ -28,8 +30,16 @@
 
 /* 커밋이 아주 적은 사람도 막대에서 보이게 한다 */
 .ticket-bar span {
+  --grow-from: inset(0 100% 0 0);
+
   flex-basis: 0;
   min-width: 2px;
+  animation: grow 120ms ease-out calc(1710ms + var(--index) * 90ms) backwards;
+}
+
+/* 1등의 막대가 길게 자란 뒤에 나머지가 이어 붙는다 */
+.ticket-bar span:first-child {
+  animation: grow 700ms cubic-bezier(0.2, 0.72, 0.24, 1) 1200ms backwards;
 }
 
 .ticket ul {
@@ -50,11 +60,14 @@
 }
 
 .ticket li {
+  --rise: 14px;
+
   display: grid;
   grid-template-columns: 42px 106px minmax(0, 1fr) auto;
   align-items: center;
   height: var(--ticket-row);
   font-size: 22px;
+  animation: rise 350ms ease-out calc(1400ms + var(--index) * 90ms) backwards;
 }
 
 .ticket li span {
