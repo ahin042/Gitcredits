@@ -101,9 +101,10 @@ class CommitClientTest {
         "200, 1, abc123 99",
         "201, 2, abc123 199",
         "501, 5, abc123 499",
-        "3000, 5, abc123 499"
+        "2101, 20, abc123 1999",
+        "10000, 20, abc123 1999"
     })
-    void 이어지는_쪽을_5개까지_미리_가리킨다(int totalCount, int pages, String last) {
+    void 이어지는_쪽을_20개까지_미리_가리킨다(int totalCount, int pages, String last) {
         server.expect(requestTo(URL)).andRespond(json("""
                 {"data": {"repository": {"defaultBranchRef": {"target": {"history": {
                   "totalCount": %d,

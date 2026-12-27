@@ -51,8 +51,8 @@ public class CommitClient {
             """;
 
     private static final int PAGE_SIZE = 100;
-    // 한 저장소에서 동시에 받을 쪽 수. 저장소 10개를 함께 조회해도 GitHub의 동시 요청 한도인 100개를 넘지 않는다
-    private static final int MAX_NEXT_PAGES = 5;
+    // 한 저장소에서 미리 가리킬 쪽 수
+    private static final int MAX_NEXT_PAGES = 20;
     // 커서는 "커밋 해시 순번" 모양이라, 순번만 바꾸면 뒤쪽을 미리 가리킬 수 있다
     private static final Pattern CURSOR = Pattern.compile("(\\w+) (\\d+)");
 
