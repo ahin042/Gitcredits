@@ -84,3 +84,46 @@
 .report-actions .button {
   padding-inline: 8px;
 }
+
+/* 인쇄할 때 종이 너비에 걸리지 않게 화면에만 쓴다 */
+@media screen and (width < 900px) {
+  .report-page {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    padding-bottom: 24px;
+  }
+
+  .report-summary {
+    padding-top: 32px;
+  }
+
+  .report-genre {
+    min-height: 0;
+    margin-bottom: 28px;
+  }
+
+  .report-heading {
+    font-size: 17px;
+  }
+
+  .report-page h1 {
+    font-size: min(140px, 84vw / var(--title-width));
+  }
+
+  .report-lines {
+    font-size: 18px;
+  }
+
+  .report-page .report-ticket {
+    padding-top: 0;
+  }
+
+  .report-actions {
+    grid-template-columns: minmax(0, 1fr) 124px;
+    gap: 8px;
+  }
+
+  .report-actions .button {
+    font-size: 15px;
+  }
+}
