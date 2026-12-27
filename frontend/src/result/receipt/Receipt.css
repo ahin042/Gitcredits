@@ -1,0 +1,162 @@
+/* 높이와 간격을 바꾸면 receiptImage.ts의 SIZES도 함께 바꾼다 */
+.receipt {
+  --receipt-line: repeating-linear-gradient(90deg, currentcolor 0 8px, transparent 8px 14px);
+
+  width: min(400px, 100%);
+  padding: 36px 36px 50px;
+}
+
+.receipt h2 {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.receipt-summary {
+  overflow: hidden;
+  color: var(--theme-muted);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 점선 테두리보다 간격이 고르게 그라디언트로 그린다 */
+.receipt ul,
+.receipt dl,
+.receipt-notes {
+  background: var(--receipt-line) top / 100% 2px no-repeat;
+}
+
+.receipt ul {
+  margin: 15.5px 0 0;
+  padding: 9.5px 0 16.5px;
+  list-style: none;
+}
+
+.receipt li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  align-items: center;
+  height: 42px;
+  font-size: 18px;
+}
+
+.receipt li span {
+  color: var(--theme-muted);
+  font-size: 16px;
+}
+
+.receipt strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.receipt b {
+  margin-left: 12px;
+  font-weight: 600;
+}
+
+.receipt dl {
+  margin: 0;
+  padding: 14px 0;
+}
+
+.receipt dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+}
+
+.receipt dt {
+  color: var(--theme-muted);
+  font-size: 16px;
+}
+
+.receipt dd {
+  margin: 0;
+  /* 검정 종이에서는 노란색이다 */
+  color: var(--theme-icon);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.receipt dl .receipt-total {
+  height: 52px;
+  margin-bottom: 10px;
+}
+
+.receipt-total dt {
+  color: inherit;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.receipt-total dd {
+  color: inherit;
+  font-size: 44px;
+}
+
+.receipt-notes {
+  padding: 16px 0 22px;
+  color: var(--theme-fg);
+  font-size: 14px;
+}
+
+.receipt-notes p {
+  color: var(--theme-muted);
+}
+
+.receipt-barcode {
+  display: flex;
+  gap: 5px;
+  height: 52px;
+}
+
+.receipt-barcode span {
+  background: currentcolor;
+}
+
+.receipt-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.receipt[data-dense='true'] {
+  padding: 30px 36px 44px;
+}
+
+.receipt[data-dense='true'] ul {
+  margin-top: 13.5px;
+  padding: 10.75px 0 13.25px;
+}
+
+.receipt[data-dense='true'] li {
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  height: 32px;
+  font-size: 17px;
+}
+
+.receipt[data-dense='true'] li span {
+  font-size: 15px;
+}
+
+.receipt[data-dense='true'] dl {
+  padding-bottom: 10px;
+}
+
+.receipt[data-dense='true'] .receipt-total {
+  margin-bottom: 8px;
+}
+
+.receipt[data-dense='true'] .receipt-notes {
+  padding: 14px 0 15px;
+}
+
+.receipt[data-dense='true'] .receipt-barcode {
+  height: 48px;
+}
