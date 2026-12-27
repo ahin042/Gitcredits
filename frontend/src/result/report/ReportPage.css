@@ -1,0 +1,75 @@
+.report-page {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 500px) minmax(0, 480px);
+  gap: 32px;
+  align-items: start;
+  justify-content: space-between;
+  padding: 1px var(--page-padding) 16px;
+}
+
+.report-summary {
+  padding-top: 36px;
+}
+
+/* 요약표가 장르와 상관없이 같은 높이에서 시작한다 */
+.report-genre {
+  min-height: min(372px, 46.5dvh);
+}
+
+.report-heading {
+  color: var(--theme-muted);
+  font-size: 20px;
+}
+
+.report-page h1 {
+  font-size: clamp(56px, min(36vw / var(--title-width), 20dvh), 160px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.report-lines {
+  font-size: clamp(20px, 2.03vw, 26px);
+  font-weight: 500;
+}
+
+.report-page dl {
+  margin: 0;
+}
+
+.report-page dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-top: 1px solid var(--theme-rule);
+}
+
+.report-page dt {
+  color: var(--theme-muted);
+  font-size: 16px;
+}
+
+.report-page dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* 사람이 적어 티켓이 짧으면 조금 내려서 둔다 */
+.report-ticket:has([data-dense='false']) {
+  padding-top: 24px;
+}
+
+.report-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 328fr) minmax(0, 140fr);
+  gap: 12px;
+  margin: 18px 0 12px;
+}
+
+.report-actions .button {
+  padding-inline: 8px;
+}
