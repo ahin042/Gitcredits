@@ -24,7 +24,8 @@ export function CreditsScreen({ target, screen, view, twist, credits }: CreditsS
     case 'share':
       return <SharePage credits={credits} />
     case 'twist':
-      return <TwistPage twist={twist} credits={credits} />
+      // 다음 장으로 넘겨도 처음부터 재생한다
+      return <TwistPage key={view.card} twist={twist} credits={credits} />
     case 'report':
       return <ReportPage target={target} hidden={view.hidden} credits={credits} />
     case 'receipt':

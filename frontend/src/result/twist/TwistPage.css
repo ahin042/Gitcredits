@@ -15,10 +15,13 @@
   font-size: clamp(32px, 3.75vw, 48px);
   font-weight: 700;
   line-height: 1.18;
+  animation: rise 500ms ease-out 100ms backwards;
 }
 
 /* 숫자가 길어도 그래프에 닿지 않고, 낮은 화면에서도 설명까지 한 번에 보이는 크기 */
 .twist-value {
+  --roll-delay: 450ms;
+
   margin: 10px 0;
   color: var(--theme-icon);
   font-size: clamp(72px, min(45vw / var(--value-width), 30dvh), 240px);
@@ -31,4 +34,5 @@
 .twist-detail {
   font-size: 22px;
   font-weight: 500;
+  animation: rise 500ms ease-out 1750ms backwards;
 }

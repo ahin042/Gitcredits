@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { Credits, Twist } from '../../api/types.ts'
+import { RollingNumber } from '../../text/RollingNumber.tsx'
 import { titleWidth } from '../title/titleContent.ts'
 import { HiddenName } from './HiddenName.tsx'
 import { RepositoryBars } from './RepositoryBars.tsx'
@@ -18,7 +19,7 @@ export function TwistPage({ twist, credits }: { twist: Twist; credits: Credits }
           {lines[1]}
         </h1>
         <p className="twist-value" style={{ '--value-width': titleWidth([value]).toFixed(2) } as CSSProperties}>
-          {value}
+          <RollingNumber text={value} />
         </p>
         {details.map((detail, index) => (
           <p key={index} className="twist-detail">
