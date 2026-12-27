@@ -15,7 +15,7 @@ record CommitsResponse(Repository repository) {
     record Target(History history) {
     }
 
-    record History(PageInfo pageInfo, List<Commit> nodes) {
+    record History(int totalCount, PageInfo pageInfo, List<Commit> nodes) {
     }
 
     record PageInfo(boolean hasNextPage, String endCursor) {

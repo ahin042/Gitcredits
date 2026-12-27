@@ -21,6 +21,8 @@ import java.util.stream.IntStream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
@@ -51,6 +53,7 @@ class CommitClientTest {
     void 응답을_커밋_기록으로_바꾼다() {
         server.expect(requestTo(URL)).andRespond(json("""
                 {"data": {"repository": {"defaultBranchRef": {"target": {"history": {
+                  "totalCount": 300,
                   "pageInfo": {"hasNextPage": true, "endCursor": "cursor-1"},
                   "nodes": [
                     {"messageHeadline": "feat: 예고편 추가",
@@ -73,13 +76,14 @@ class CommitClientTest {
                 new CommitRecord("movie", new Author(null, null, null, "Git Name"),
                         Instant.parse("2026-12-19T01:00:00Z"), "Merge pull request", true));
         assertThat(page.oldest()).isEqualTo(Instant.parse("2026-12-19T03:00:00Z"));
-        assertThat(page.nextCursor()).isEqualTo("cursor-1");
+        assertThat(page.nextCursors()).containsExactly("cursor-1");
     }
 
     @Test
     void 마지막_쪽이면_다음_위치를_비운다() {
         server.expect(requestTo(URL)).andRespond(json("""
                 {"data": {"repository": {"defaultBranchRef": {"target": {"history": {
+                  "totalCount": 1,
                   "pageInfo": {"hasNextPage": false, "endCursor": "cursor-9"},
                   "nodes": [
                     {"messageHeadline": "chore: 시작",
@@ -88,7 +92,31 @@ class CommitClientTest {
                   ]}}}}}}
                 """));
 
-        assertThat(client.fetch(TARGET, SINCE, null).nextCursor()).isNull();
+        assertThat(client.fetch(TARGET, SINCE, null).nextCursors()).isEmpty();
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "101, 1, abc123 99",
+        "200, 1, abc123 99",
+        "201, 2, abc123 199",
+        "501, 5, abc123 499",
+        "3000, 5, abc123 499"
+    })
+    void 이어지는_쪽을_5개까지_미리_가리킨다(int totalCount, int pages, String last) {
+        server.expect(requestTo(URL)).andRespond(json("""
+                {"data": {"repository": {"defaultBranchRef": {"target": {"history": {
+                  "totalCount": %d,
+                  "pageInfo": {"hasNextPage": true, "endCursor": "abc123 99"},
+                  "nodes": [
+                    {"messageHeadline": "chore: 시작",
+                     "authoredDate": "2026-12-20T01:00:00Z", "committedDate": "2026-12-20T02:00:00Z",
+                     "parents": {"totalCount": 0}, "author": null}
+                  ]}}}}}}
+                """.formatted(totalCount)));
+
+        assertThat(client.fetch(TARGET, SINCE, null).nextCursors())
+                .hasSize(pages).startsWith("abc123 99").endsWith(last);
     }
 
     @Test
@@ -96,6 +124,7 @@ class CommitClientTest {
         server.expect(requestTo(URL)).andRespond(json(EMPTY_REPOSITORY));
         server.expect(requestTo(URL)).andRespond(json("""
                 {"data": {"repository": {"defaultBranchRef": {"target": {"history": {
+                  "totalCount": 0,
                   "pageInfo": {"hasNextPage": false, "endCursor": null}, "nodes": []}}}}}}
                 """));
 

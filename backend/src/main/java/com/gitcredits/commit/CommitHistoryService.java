@@ -9,6 +9,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.Executor;
@@ -20,10 +21,10 @@ public class CommitHistoryService {
 
     static final int MAX_COMMITS = 3_000;
     // 병합과 봇 커밋이 대부분인 저장소를 끝없이 넘기지 않도록 막는다
-    static final int MAX_ROUNDS = 100;
+    static final int MAX_ROUNDS = 30;
 
-    // 세기로 한 커밋을 최신 것부터 담는다. limited는 3,000개를 넘어 오래된 커밋을 뺐는지 여부다
-    public record CommitHistory(List<CommitRecord> commits, boolean limited) {
+    // 세기로 한 커밋을 최신 것부터 담는다. owner는 GitHub에 적힌 대소문자를 따르고, limited는 3,000개를 넘어 오래된 커밋을 뺐는지 여부다
+    public record CommitHistory(String owner, List<CommitRecord> commits, boolean limited) {
 
         public CommitHistory {
             commits = List.copyOf(commits);
@@ -46,16 +47,18 @@ public class CommitHistoryService {
                 .plusDays(1)
                 .atStartOfDay(CommitRecord.KOREA)
                 .toInstant();
-        List<Source> sources = repositoryClient.find(target).stream().map(Source::new).toList();
+        List<RepositoryTarget> repositories = repositoryClient.find(target);
+        List<Source> sources = repositories.stream().map(Source::new).toList();
         List<CommitRecord> commits = collect(sources, since, now);
         if (commits.isEmpty()) {
             throw new GitHubApiException(Reason.NO_COMMITS, "최근 1년 동안 셀 수 있는 커밋이 없습니다.");
         }
         boolean limited = commits.size() > MAX_COMMITS;
-        return new CommitHistory(limited ? commits.subList(0, MAX_COMMITS) : commits, limited);
+        return new CommitHistory(
+                repositories.getFirst().owner(), limited ? commits.subList(0, MAX_COMMITS) : commits, limited);
     }
 
-    // 저장소마다 한 쪽씩 동시에 넘기다가, 남은 쪽에 최신 3,000개에 들 커밋이 없으면 멈춘다
+    // 저장소마다 몇 쪽씩 동시에 넘기다가, 남은 쪽에 최신 3,000개에 들 커밋이 없으면 멈춘다
     private List<CommitRecord> collect(List<Source> sources, Instant since, Instant now) {
         List<CommitRecord> commits = List.of();
         List<Source> remaining = sources;
@@ -75,12 +78,14 @@ public class CommitHistoryService {
     }
 
     private void fetchNext(List<Source> sources, Instant since) {
-        List<CompletableFuture<CommitClient.Page>> pages = sources.stream()
-                .map(source -> CompletableFuture.supplyAsync(
-                        () -> commitClient.fetch(source.repository, since, source.nextCursor), executor))
+        List<List<CompletableFuture<CommitClient.Page>>> pages = sources.stream()
+                .map(source -> source.nextCursors.stream()
+                        .map(cursor -> CompletableFuture.supplyAsync(
+                                () -> commitClient.fetch(source.repository, since, cursor.orElse(null)), executor))
+                        .toList())
                 .toList();
         for (int i = 0; i < sources.size(); i++) {
-            sources.get(i).add(join(pages.get(i)));
+            sources.get(i).add(pages.get(i).stream().map(CommitHistoryService::join).toList());
         }
     }
 
@@ -107,21 +112,23 @@ public class CommitHistoryService {
         private final RepositoryTarget repository;
         private final List<CommitRecord> commits = new ArrayList<>();
         private Instant oldest;
-        private String nextCursor;
+        // 첫 쪽은 위치가 없다
+        private List<Optional<String>> nextCursors = List.of(Optional.empty());
 
         private Source(RepositoryTarget repository) {
             this.repository = repository;
         }
 
-        private void add(CommitClient.Page page) {
-            commits.addAll(page.commits());
-            oldest = page.oldest();
-            nextCursor = page.nextCursor();
+        private void add(List<CommitClient.Page> pages) {
+            pages.forEach(page -> commits.addAll(page.commits()));
+            CommitClient.Page last = pages.getLast();
+            oldest = last.oldest();
+            nextCursors = last.nextCursors().stream().map(Optional::of).toList();
         }
 
         // 작성한 시각은 반영한 시각보다 늦지 않으므로, 반영한 시각만 봐도 남은 커밋을 판단할 수 있다
         private boolean mayHaveAfter(Instant cutoff) {
-            return nextCursor != null && oldest.isAfter(cutoff);
+            return !nextCursors.isEmpty() && oldest.isAfter(cutoff);
         }
     }
 }

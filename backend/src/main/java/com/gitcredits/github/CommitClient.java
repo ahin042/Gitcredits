@@ -6,6 +6,9 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.IntStream;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -18,6 +21,7 @@ public class CommitClient {
                   target {
                     ... on Commit {
                       history(first: 100, since: $since, after: $after) {
+                        totalCount
                         pageInfo {
                           hasNextPage
                           endCursor
@@ -46,11 +50,17 @@ public class CommitClient {
             }
             """;
 
-    // 최신 커밋부터 최대 100개. 다음 쪽이 없으면 nextCursor가 null이다
-    // oldest는 이 쪽에서 마지막으로 반영된 시각이라, 다음 쪽의 커밋은 모두 이보다 오래됐다
-    public record Page(List<CommitRecord> commits, Instant oldest, String nextCursor) {
+    private static final int PAGE_SIZE = 100;
+    // 한 저장소에서 동시에 받을 쪽 수. 저장소 10개를 함께 조회해도 GitHub의 동시 요청 한도인 100개를 넘지 않는다
+    private static final int MAX_NEXT_PAGES = 5;
+    // 커서는 "커밋 해시 순번" 모양이라, 순번만 바꾸면 뒤쪽을 미리 가리킬 수 있다
+    private static final Pattern CURSOR = Pattern.compile("(\\w+) (\\d+)");
 
-        static final Page EMPTY = new Page(List.of(), null, null);
+    // 최신 커밋부터 최대 100개. nextCursors는 이어지는 쪽의 위치이고, 다음 쪽이 없으면 비어 있다
+    // oldest는 이 쪽에서 마지막으로 반영된 시각이라, 다음 쪽의 커밋은 모두 이보다 오래됐다
+    public record Page(List<CommitRecord> commits, Instant oldest, List<String> nextCursors) {
+
+        static final Page EMPTY = new Page(List.of(), null, List.of());
     }
 
     private final GitHubGraphQlClient graphQl;
@@ -84,7 +94,25 @@ public class CommitClient {
         return new Page(
                 history.nodes().stream().map(commit -> toRecord(repository, commit)).toList(),
                 history.nodes().getLast().committedDate(),
-                history.pageInfo().hasNextPage() ? history.pageInfo().endCursor() : null);
+                nextCursors(history));
+    }
+
+    private static List<String> nextCursors(CommitsResponse.History history) {
+        if (!history.pageInfo().hasNextPage()) {
+            return List.of();
+        }
+        String endCursor = history.pageInfo().endCursor();
+        Matcher matcher = CURSOR.matcher(endCursor);
+        // GitHub가 커서 모양을 바꾸면 한 쪽씩 차례로 넘긴다
+        if (!matcher.matches()) {
+            return List.of(endCursor);
+        }
+        String head = matcher.group(1);
+        return IntStream.iterate(Integer.parseInt(matcher.group(2)), last -> last + PAGE_SIZE)
+                .limit(MAX_NEXT_PAGES)
+                .filter(last -> last + 1 < history.totalCount())
+                .mapToObj(last -> head + " " + last)
+                .toList();
     }
 
     private static CommitRecord toRecord(String repository, CommitsResponse.Commit commit) {

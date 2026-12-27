@@ -46,7 +46,22 @@ class CommitHistoryServiceTest {
         when(commitClient.fetch(TRAILER, SINCE, null)).thenReturn(page(null, commit("trailer", 20)));
 
         assertThat(service.load(TEAM, NOW)).isEqualTo(new CommitHistory(
-                List.of(commit("movie", 10), commit("trailer", 20), commit("movie", 30)), false));
+                "sample-team", List.of(commit("movie", 10), commit("trailer", 20), commit("movie", 30)), false));
+    }
+
+    @Test
+    void 이어지는_여러_쪽을_함께_받고_마지막_쪽_뒤로_이어간다() {
+        when(repositoryClient.find(MOVIE)).thenReturn(List.of(MOVIE));
+        when(commitClient.fetch(MOVIE, SINCE, null))
+                .thenReturn(pageBefore(List.of("cursor-1", "cursor-2"), commit("movie", 1)));
+        when(commitClient.fetch(MOVIE, SINCE, "cursor-1"))
+                .thenReturn(pageBefore(List.of("cursor-2", "cursor-3"), commit("movie", 2)));
+        when(commitClient.fetch(MOVIE, SINCE, "cursor-2")).thenReturn(page("cursor-3", commit("movie", 3)));
+        when(commitClient.fetch(MOVIE, SINCE, "cursor-3")).thenReturn(page(null, commit("movie", 4)));
+
+        assertThat(service.load(MOVIE, NOW).commits()).containsExactly(
+                commit("movie", 1), commit("movie", 2), commit("movie", 3), commit("movie", 4));
+        verify(commitClient, times(4)).fetch(any(), any(), any());
     }
 
     @Test
@@ -125,7 +140,7 @@ class CommitHistoryServiceTest {
     @Test
     void 셀_커밋이_없으면_구분해서_알린다() {
         when(repositoryClient.find(MOVIE)).thenReturn(List.of(MOVIE));
-        when(commitClient.fetch(MOVIE, SINCE, null)).thenReturn(new Page(List.of(), null, null));
+        when(commitClient.fetch(MOVIE, SINCE, null)).thenReturn(new Page(List.of(), null, List.of()));
         when(repositoryClient.find(TEAM)).thenReturn(List.of());
 
         assertThat(failureOf(MOVIE)).isEqualTo(Reason.NO_COMMITS);
@@ -158,7 +173,11 @@ class CommitHistoryServiceTest {
 
     // 작성하자마자 반영된 커밋으로 채운 쪽
     private static Page page(String nextCursor, CommitRecord... commits) {
-        return new Page(List.of(commits), commits[commits.length - 1].authoredAt(), nextCursor);
+        return pageBefore(nextCursor == null ? List.of() : List.of(nextCursor), commits);
+    }
+
+    private static Page pageBefore(List<String> nextCursors, CommitRecord... commits) {
+        return new Page(List.of(commits), commits[commits.length - 1].authoredAt(), nextCursors);
     }
 
     private static CommitRecord[] commits(String repository, int firstMinutesAgo, int count) {
