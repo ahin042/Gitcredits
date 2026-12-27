@@ -1,4 +1,5 @@
 import type { RepositoryBar } from '../../api/types.ts'
+import { indexStyle } from '../../motion/indexStyle.ts'
 import { count, percent, shorten } from '../../text/format.ts'
 import './RepositoryBars.css'
 
@@ -8,8 +9,8 @@ const MAX_NAME = 10
 export function RepositoryBars({ repositories, member }: { repositories: RepositoryBar[]; member: string }) {
   return (
     <ul className="repository-bars">
-      {repositories.map(({ name, total, count: own, share }) => (
-        <li key={name}>
+      {repositories.map(({ name, total, count: own, share }, index) => (
+        <li key={name} style={indexStyle(index)}>
           <p className="repository-name">
             <strong title={name}>{name}</strong>
             <span>

@@ -7,11 +7,18 @@
   list-style: none;
 }
 
+/* 저장소마다 이름, 전체 막대, 한 사람이 한 만큼, 커밋 수 순서로 나온다 */
+.repository-bars li {
+  --rise: 14px;
+  --grow-from: inset(0 100% 0 0);
+}
+
 .repository-name {
   display: flex;
   gap: 16px;
   align-items: baseline;
   justify-content: space-between;
+  animation: rise 400ms ease-out calc(450ms + var(--index) * 400ms) backwards;
 }
 
 /* 긴 저장소 이름은 뒤를 …로 줄인다 */
@@ -34,13 +41,16 @@
   height: 44px;
   margin: 8px 0 6px;
   background: var(--theme-rule);
+  animation: grow 500ms cubic-bezier(0.2, 0.72, 0.24, 1) calc(500ms + var(--index) * 350ms) backwards;
 }
 
 .repository-bar div {
   height: 100%;
   background: var(--theme-icon);
+  animation: grow 950ms cubic-bezier(0.2, 0.72, 0.24, 1) calc(800ms + var(--index) * 450ms) backwards;
 }
 
 .repository-count {
   font-size: 15px;
+  animation: rise 400ms ease-out calc(1500ms + var(--index) * 400ms) backwards;
 }
