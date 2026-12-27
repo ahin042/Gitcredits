@@ -59,3 +59,36 @@
   font-weight: 400;
   line-height: 1.5;
 }
+
+@media (width < 900px) {
+  .hero-credits {
+    padding: 40px var(--page-padding);
+  }
+
+  .hero-credits ul {
+    --roll-from: calc(100% + 60px);
+
+    gap: 24px;
+  }
+
+  .hero-credits li {
+    gap: 24px;
+  }
+
+  .hero-role {
+    width: 112px;
+    font-size: 16px;
+  }
+
+  .hero-name {
+    font-size: 24px;
+  }
+
+  .hero-credits li:nth-child(2) .hero-name {
+    font-size: 40px;
+  }
+
+  .hero-name small {
+    font-size: 14px;
+  }
+}
