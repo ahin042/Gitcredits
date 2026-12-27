@@ -10,6 +10,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class MemberMergerTest {
 
@@ -42,6 +44,25 @@ class MemberMergerTest {
                 new Author("haru", "김하루", "haru@example.com", "Haru"),
                 new Author(null, null, "laptop@example.com", "haru"),
                 new Author(null, null, null, "김하루"))).singleElement().extracting(Member::count).isEqualTo(3);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"Kim Haru", "KIM HARU", "haru.kim", "Kim, Haru", "Kim Ha Ru", "Ha-ru Kim", "harukim"})
+    void 이름의_순서와_띄어쓰기가_달라도_묶는다(String gitName) {
+        assertThat(merge(
+                new Author("moviegoer", "Haru Kim", "home@example.com", "moviegoer"),
+                new Author(null, null, "laptop@example.com", gitName))).singleElement().satisfies(member -> {
+            assertThat(member.name()).isEqualTo("Haru Kim");
+            assertThat(member.count()).isEqualTo(2);
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"Haru", "Kim", "Haru Lee", "Kim Bada", "-"})
+    void 이름의_일부만_같으면_묶지_않는다(String gitName) {
+        assertThat(merge(
+                new Author("moviegoer", "Haru Kim", "home@example.com", "moviegoer"),
+                new Author(null, null, "laptop@example.com", gitName))).hasSize(2);
     }
 
     @Test
