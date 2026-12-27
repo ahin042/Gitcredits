@@ -6,10 +6,10 @@ const EXAMPLE: ReceiptContent = {
   summary: '우리 팀, 8주',
   dense: false,
   rows: [
-    { role: '주연', name: '팀원 1', count: '151회' },
-    { role: '조연', name: '팀원 2', count: '48회' },
-    { role: '특별출연', name: '팀원 3', count: '13회' },
-    { role: '엑스트라', name: '팀원 4', count: '2회' },
+    { role: '주연', name: 'kimharu01', count: '151회' },
+    { role: '조연', name: 'leebada02', count: '48회' },
+    { role: '특별출연', name: 'noeul-park', count: '13회' },
+    { role: '엑스트라', name: 'hanbyeol-kr', count: '2회' },
   ],
   total: '214회',
   fees: [
