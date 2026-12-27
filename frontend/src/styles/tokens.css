@@ -1,0 +1,66 @@
+:root {
+  --font-sans: 'IBM Plex Sans KR', system-ui, sans-serif;
+
+  --color-ink: #111;
+  --color-yellow: #ffd400;
+  --color-white: #fff;
+  --color-muted: #595959;
+  --color-rule: #d0d0d0;
+
+  /* 검정 배경에서 쓰는 회색 */
+  --color-muted-on-ink: #b3b3b3;
+  --color-rule-on-ink: #3a3a3a;
+
+  /* 커밋 수에 따라 칠하는 칸. 없음, 1~9회, 10~49회, 50회 이상 */
+  --color-cell-0: #f1f1f1;
+  --color-cell-1: #fe9;
+  --color-cell-2: var(--color-yellow);
+  --color-cell-3: var(--color-ink);
+
+  --page-padding: 64px;
+}
+
+/* 화면 배경에 따라 글자, 아이콘, 버튼 색을 함께 바꾼다 */
+[data-theme] {
+  background: var(--theme-bg);
+  color: var(--theme-fg);
+}
+
+[data-theme='white'] {
+  --theme-bg: var(--color-white);
+  --theme-fg: var(--color-ink);
+  --theme-muted: var(--color-muted);
+  --theme-rule: var(--color-rule);
+  --theme-icon: var(--color-ink);
+  --theme-button-bg: var(--color-ink);
+  --theme-button-fg: var(--color-white);
+  --theme-button-icon: var(--color-yellow);
+}
+
+[data-theme='ink'] {
+  --theme-bg: var(--color-ink);
+  --theme-fg: var(--color-white);
+  --theme-muted: var(--color-muted-on-ink);
+  --theme-rule: var(--color-rule-on-ink);
+  --theme-icon: var(--color-yellow);
+  --theme-button-bg: var(--color-yellow);
+  --theme-button-fg: var(--color-ink);
+  --theme-button-icon: var(--color-ink);
+}
+
+[data-theme='yellow'] {
+  --theme-bg: var(--color-yellow);
+  --theme-fg: var(--color-ink);
+  --theme-muted: var(--color-ink);
+  --theme-rule: #d9b400;
+  --theme-icon: var(--color-ink);
+  --theme-button-bg: var(--color-ink);
+  --theme-button-fg: var(--color-white);
+  --theme-button-icon: var(--color-yellow);
+}
+
+@media (width < 900px) {
+  :root {
+    --page-padding: 24px;
+  }
+}
