@@ -218,3 +218,11 @@
     rotate: -0.5deg;
   }
 }
+
+/* 휴대폰에서는 역할 칸을 좁혀 이름을 더 길게 보여준다 */
+@media (width < 900px) {
+  .receipt li,
+  .receipt[data-dense='true'] li {
+    grid-template-columns: 74px minmax(0, 1fr) auto;
+  }
+}
