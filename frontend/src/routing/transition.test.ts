@@ -21,9 +21,9 @@ describe('transitionOf', () => {
     expect(transitionOf(credits, home, false)).toBe('dissolve')
   })
 
-  it('영수증 색이나 이름 가리기만 바꾸면 화면을 넘기지 않는다', () => {
+  it('영수증 색만 바꾸면 화면을 넘기지 않는다', () => {
     const receipt = parseRoute('#/receipt/sample-team')
-    const changed = parseRoute('#/receipt/sample-team?names=hidden&paper=black')
+    const changed = parseRoute('#/receipt/sample-team?paper=black')
 
     expect(transitionOf(receipt, changed, false)).toBeNull()
   })

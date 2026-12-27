@@ -17,7 +17,7 @@ export function takeNext(): string | null {
 }
 
 // 상영하기와 다음 버튼은 옆으로 밀고, 탭과 뒤로 가기는 겹치며 바꾼다
-// 영수증 색을 바꾸거나 이름을 가릴 때처럼 같은 장에 그대로 있으면 null이다
+// 영수증 색을 바꿀 때처럼 같은 장에 그대로 있으면 null이다
 export function transitionOf(from: Route, to: Route, byNext: boolean): Transition | null {
   if (from.name === 'result' && to.name === 'result' && from.screen === to.screen && from.view.card === to.view.card) {
     return null
