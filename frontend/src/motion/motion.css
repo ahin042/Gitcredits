@@ -1,0 +1,73 @@
+/* 화면에 나타날 때 한 번만 쓰는 움직임. 순서와 시간은 쓰는 곳에서 정한다 */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 24px);
+  }
+}
+
+/* 엔딩 크레딧처럼 같은 빠르기로 올라오다가 멈추기 직전에 느려진다 */
+@keyframes roll {
+  from {
+    translate: 0 var(--roll-from);
+    animation-timing-function: linear;
+  }
+
+  77% {
+    translate: 0 var(--roll-slow);
+    animation-timing-function: ease-out;
+  }
+}
+
+/* 막대가 자란다. 처음에 잘라 둘 방향은 쓰는 곳에서 정하고, 정하지 않으면 아래에서 위로 자란다 */
+@keyframes grow {
+  from {
+    clip-path: var(--grow-from, inset(100% 0 0));
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* 도장을 찍듯 크게 나타났다가 제 크기로 돌아온다 */
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: var(--stamp-from, 1.5);
+    animation-timing-function: ease-in;
+  }
+
+  37.5% {
+    opacity: 1;
+  }
+
+  62.5% {
+    scale: var(--stamp-press, 0.97);
+    animation-timing-function: ease-out;
+  }
+}
+
+/* 칸이 작게 나타나 조금 커졌다가 제 크기로 돌아온다 */
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.35;
+    animation-timing-function: ease-out;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  65% {
+    scale: 1.16;
+    animation-timing-function: ease-in-out;
+  }
+}
