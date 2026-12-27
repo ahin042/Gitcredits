@@ -54,3 +54,22 @@
   font-size: 15px;
   animation: rise 400ms ease-out calc(1500ms + var(--index) * 400ms) backwards;
 }
+
+@media (width < 900px) {
+  .repository-bars {
+    gap: 24px;
+    margin-top: 0;
+  }
+
+  .repository-name strong {
+    font-size: 20px;
+  }
+
+  .repository-name span {
+    font-size: 16px;
+  }
+
+  .repository-bar {
+    height: 36px;
+  }
+}
