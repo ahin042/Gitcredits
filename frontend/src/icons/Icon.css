@@ -1,0 +1,14 @@
+.icon {
+  flex: none;
+  display: block;
+  color: var(--theme-icon);
+}
+
+/* 아이콘 안의 뚫린 자리는 배경과 같은 색으로 칠한다 */
+.icon-hole {
+  fill: var(--theme-bg);
+}
+
+.icon-hole-line {
+  stroke: var(--theme-bg);
+}
