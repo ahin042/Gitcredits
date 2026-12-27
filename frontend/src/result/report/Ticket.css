@@ -1,0 +1,111 @@
+.ticket {
+  --ticket-row: 54px;
+  --ticket-hole: 14px;
+
+  position: relative;
+  padding: 30px 36px 28px;
+  /* 절취선 양쪽의 구멍은 뒤 배경이 비쳐 보이게 뚫는다 */
+  mask:
+    radial-gradient(circle var(--ticket-hole) at 0 179px, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--ticket-hole) at 100% 179px, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+.ticket h2 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.ticket p {
+  margin-top: 2px;
+  font-size: 16px;
+}
+
+.ticket-bar {
+  display: flex;
+  height: 28px;
+  margin-top: 20px;
+}
+
+/* 커밋이 아주 적은 사람도 막대에서 보이게 한다 */
+.ticket-bar span {
+  flex-basis: 0;
+  min-width: 2px;
+}
+
+.ticket ul {
+  margin: 32px 0 0;
+  padding: 15px 0 0;
+  list-style: none;
+}
+
+/* 절취선. 점선 테두리보다 간격이 고르게 그라디언트로 그린다 */
+.ticket ul::before {
+  position: absolute;
+  top: 178px;
+  right: 30px;
+  left: 32px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, currentcolor 0 10px, transparent 10px 17px);
+  content: '';
+}
+
+.ticket li {
+  display: grid;
+  grid-template-columns: 42px 106px minmax(0, 1fr) auto;
+  align-items: center;
+  height: var(--ticket-row);
+  font-size: 22px;
+}
+
+.ticket li span {
+  font-size: 16px;
+}
+
+.ticket strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticket b {
+  margin-left: 12px;
+  font-weight: 700;
+}
+
+.ticket[data-dense='true'] {
+  --ticket-row: max(32px, min(40px, 5dvh, 320px / var(--ticket-rows)));
+
+  padding: 24px 36px 20px;
+  mask:
+    radial-gradient(circle var(--ticket-hole) at 0 162px, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--ticket-hole) at 100% 162px, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+.ticket[data-dense='true'] .ticket-bar {
+  height: 26px;
+  margin-top: 16px;
+}
+
+.ticket[data-dense='true'] ul {
+  margin-top: 28px;
+  padding-top: 13px;
+}
+
+.ticket[data-dense='true'] ul::before {
+  top: 161px;
+}
+
+.ticket[data-dense='true'] li {
+  grid-template-columns: 34px 94px minmax(0, 1fr) auto;
+  font-size: 19px;
+}
+
+.ticket[data-dense='true'] li span {
+  font-size: 15px;
+}
+
+.ticket[data-dense='true'] li .icon {
+  width: 22px;
+  height: 22px;
+}
