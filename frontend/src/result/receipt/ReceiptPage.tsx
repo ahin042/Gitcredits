@@ -16,13 +16,15 @@ interface ReceiptPageProps {
   view: ResultView
   // 이름을 가렸으면 이미 번호로 바뀐 결과다
   credits: Credits
+  // 가리기 전 이름. credits의 cast와 같은 순서다
+  names: string[]
 }
 
-export function ReceiptPage({ target, view, credits }: ReceiptPageProps) {
-  const { paper, hidden } = view
+export function ReceiptPage({ target, view, credits, names }: ReceiptPageProps) {
+  const { paper, hidden, me } = view
   const content = receiptContent(credits)
   const image = useSaveImage(content, paper, `gitcredits-${target.repository ?? target.owner}.png`)
-  const link = useCopyLink(resultPath(target, 'receipt', { paper, hidden }))
+  const link = useCopyLink(resultPath(target, 'receipt', { paper, hidden, me }))
   return (
     <main className="receipt-page">
       <div className="receipt-text">
@@ -35,6 +37,9 @@ export function ReceiptPage({ target, view, credits }: ReceiptPageProps) {
         <ReceiptOptions
           paper={paper}
           hidden={hidden}
+          me={me}
+          names={names}
+          rows={content.rows.slice(0, names.length)}
           // 고를 때마다 뒤로 가기가 쌓이지 않게 지금 주소를 바꾼다
           onChange={(next) => window.location.replace(resultPath(target, 'receipt', next))}
         />
@@ -52,7 +57,7 @@ export function ReceiptPage({ target, view, credits }: ReceiptPageProps) {
           {image.status === 'failed' && '이미지를 만들지 못했습니다. 다시 눌러 주세요.'}
           {link.status === 'failed' && '링크를 복사하지 못했습니다. 주소창의 주소를 복사해 주세요.'}
         </p>
-        <TextLink href={resultPath(target, 'report', { hidden })}>리포트로 돌아가기</TextLink>
+        <TextLink href={resultPath(target, 'report', { hidden, me })}>리포트로 돌아가기</TextLink>
       </div>
       <Receipt content={content} paper={paper} />
     </main>

@@ -18,14 +18,15 @@ import './print.css'
 interface ReportPageProps {
   target: CreditsTarget
   hidden: boolean
+  me: string | null
   credits: Credits
 }
 
-export function ReportPage({ target, hidden, credits }: ReportPageProps) {
+export function ReportPage({ target, hidden, me, credits }: ReportPageProps) {
   const { genre, lines, facts } = reportContent(credits)
   const print = usePrint(`${target.repository ?? target.owner} 기여도 증명서`)
-  const link = useCopyLink(resultPath(target, 'report', { hidden }))
-  const receiptPath = resultPath(target, 'receipt', { hidden })
+  const link = useCopyLink(resultPath(target, 'report', { hidden, me }))
+  const receiptPath = resultPath(target, 'receipt', { hidden, me })
   return (
     <main className="report-page">
       <div className="report-summary">
