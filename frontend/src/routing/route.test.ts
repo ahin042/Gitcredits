@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseRoute, resultPath, SAMPLE, SCREENS } from './route.ts'
 
-const view = { card: 1, hidden: false, paper: 'white' }
+const view = { card: 1, hidden: false, me: null, paper: 'white' }
 
 describe('parseRoute', () => {
   it.each(['', '#', '#/', '#/title', '#/title/', '#/unknown/sample-team', '#/title/%E0%A4%A'])(
@@ -48,6 +48,14 @@ describe('parseRoute', () => {
     })
   })
 
+  it('이름을 가렸을 때만 내 이름을 읽는다', () => {
+    expect(parseRoute('#/receipt/sample-team?names=hidden&me=kimharu01')).toMatchObject({
+      view: { hidden: true, me: 'kimharu01' },
+    })
+    expect(parseRoute('#/receipt/sample-team?me=kimharu01')).toMatchObject({ view })
+    expect(parseRoute('#/receipt/sample-team?names=hidden&me=')).toMatchObject({ view: { hidden: true, me: null } })
+  })
+
   it.each(['?names=', '?names=shown', '?paper=red'])('모르는 값 "%s"는 기본값으로 본다', (query) => {
     expect(parseRoute(`#/receipt/sample-team${query}`)).toMatchObject({ view })
   })
@@ -79,9 +87,16 @@ describe('resultPath', () => {
   })
 
   it('이름을 가린 주소를 다시 읽어도 가려져 있다', () => {
-    const changed = { card: 2, hidden: true, paper: 'black' } as const
+    const changed = { card: 2, hidden: true, me: null, paper: 'black' } as const
 
     expect(resultPath(SAMPLE, 'report', { hidden: true })).toBe('#/report/sample?names=hidden')
     expect(parseRoute(resultPath(SAMPLE, 'receipt', changed))).toMatchObject({ view: changed })
+  })
+
+  it('가리지 않으면 내 이름을 주소에 넣지 않는다', () => {
+    const me = '김하루 & 이바다'
+
+    expect(parseRoute(resultPath(SAMPLE, 'receipt', { hidden: true, me }))).toMatchObject({ view: { hidden: true, me } })
+    expect(resultPath(SAMPLE, 'receipt', { hidden: false, me })).toBe('#/receipt/sample')
   })
 })
