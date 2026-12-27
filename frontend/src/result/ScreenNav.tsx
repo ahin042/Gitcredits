@@ -3,7 +3,7 @@ import { resultPath, type Screen } from '../routing/route.ts'
 import { ButtonLink } from '../ui/Button.tsx'
 import './ScreenNav.css'
 
-// 영수증은 리포트에서만 들어가 탭에 없다
+// 영수증은 리포트에서만 들어가고 이 탭도 보이지 않는다
 const TABS: { screen: Screen; label: string }[] = [
   { screen: 'title', label: '타이틀' },
   { screen: 'credits', label: '크레딧' },
@@ -15,20 +15,22 @@ const TABS: { screen: Screen; label: string }[] = [
 interface ScreenNavProps {
   target: CreditsTarget
   screen: Screen
+  // 이름을 가린 채로 화면을 옮긴다
+  hidden: boolean
   // 아직 안 본 반전 장. 없으면 null이다
   nextTwist: number | null
   note: string | null
 }
 
-export function ScreenNav({ target, screen, nextTwist, note }: ScreenNavProps) {
-  const next = nextOf(target, screen, nextTwist)
+export function ScreenNav({ target, screen, hidden, nextTwist, note }: ScreenNavProps) {
+  const next = nextOf(screen, nextTwist)
   return (
     <footer className="screen-nav">
       <nav className="screen-tabs" aria-label="화면 이동">
         {TABS.map((tab) => (
           <a
             key={tab.screen}
-            href={resultPath(target, tab.screen)}
+            href={resultPath(target, tab.screen, { hidden })}
             aria-current={tab.screen === screen ? 'page' : undefined}
           >
             {tab.label}
@@ -36,16 +38,19 @@ export function ScreenNav({ target, screen, nextTwist, note }: ScreenNavProps) {
         ))}
       </nav>
       {note && <p className="screen-note">{note}</p>}
-      {next && <ButtonLink href={next.href}>{next.label} 보기</ButtonLink>}
+      {next && (
+        <ButtonLink href={resultPath(target, next.screen, { card: next.card, hidden })}>{next.label} 보기</ButtonLink>
+      )}
     </footer>
   )
 }
 
-function nextOf(target: CreditsTarget, screen: Screen, nextTwist: number | null) {
+function nextOf(
+  screen: Screen,
+  nextTwist: number | null,
+): { screen: Screen; label: string; card?: number } | undefined {
   if (screen === 'twist' && nextTwist !== null) {
-    return { href: resultPath(target, 'twist', nextTwist), label: '다음 반전' }
+    return { screen, label: '다음 반전', card: nextTwist }
   }
-  const tab = TABS.findIndex((one) => one.screen === screen)
-  const next = tab === -1 ? undefined : TABS[tab + 1]
-  return next && { href: resultPath(target, next.screen), label: next.label }
+  return TABS[TABS.findIndex((tab) => tab.screen === screen) + 1]
 }

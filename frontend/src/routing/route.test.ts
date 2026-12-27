@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { parseRoute, resultPath, SAMPLE, SCREENS } from './route.ts'
 
+const view = { card: 1, hidden: false, paper: 'white' }
+
 describe('parseRoute', () => {
   it.each(['', '#', '#/', '#/title', '#/title/', '#/unknown/sample-team', '#/title/%E0%A4%A'])(
     '조직이나 화면을 알 수 없는 주소 "%s"는 첫 화면이다',
@@ -14,7 +16,7 @@ describe('parseRoute', () => {
       name: 'result',
       target: { owner: 'sample-team', repository: null },
       screen: 'share',
-      card: 1,
+      view,
     })
   })
 
@@ -23,7 +25,7 @@ describe('parseRoute', () => {
       name: 'result',
       target: { owner: 'sample-team', repository: 'report' },
       screen: 'twist',
-      card: 1,
+      view,
     })
   })
 
@@ -32,12 +34,22 @@ describe('parseRoute', () => {
       name: 'result',
       target: { owner: 'sample-team', repository: null },
       screen: 'twist',
-      card: 2,
+      view: { ...view, card: 2 },
     })
   })
 
   it.each(['?', '?card=', '?card=0', '?card=-1', '?card=1.5', '?card=two'])('잘못된 장 "%s"는 첫 장이다', (query) => {
-    expect(parseRoute(`#/twist/sample-team${query}`)).toMatchObject({ card: 1 })
+    expect(parseRoute(`#/twist/sample-team${query}`)).toMatchObject({ view: { card: 1 } })
+  })
+
+  it('이름을 가렸는지와 영수증 색을 읽는다', () => {
+    expect(parseRoute('#/receipt/sample-team?names=hidden&paper=black')).toMatchObject({
+      view: { card: 1, hidden: true, paper: 'black' },
+    })
+  })
+
+  it.each(['?names=', '?names=shown', '?paper=red'])('모르는 값 "%s"는 기본값으로 본다', (query) => {
+    expect(parseRoute(`#/receipt/sample-team${query}`)).toMatchObject({ view })
   })
 })
 
@@ -50,14 +62,26 @@ describe('resultPath', () => {
   it.each(SCREENS)('%s 화면 주소를 다시 읽으면 같은 값이 나온다', (screen) => {
     const target = { owner: 'sample-team', repository: 'a/b c' }
 
-    expect(parseRoute(resultPath(target, screen))).toEqual({ name: 'result', target, screen, card: 1 })
+    expect(parseRoute(resultPath(target, screen))).toEqual({ name: 'result', target, screen, view })
   })
 
   it('두 번째 장부터 주소에 넣는다', () => {
     const target = { owner: 'sample-team', repository: 'a?card=3' }
 
-    expect(resultPath(SAMPLE, 'twist', 1)).toBe('#/twist/sample')
-    expect(resultPath(SAMPLE, 'twist', 2)).toBe('#/twist/sample?card=2')
-    expect(parseRoute(resultPath(target, 'twist', 2))).toEqual({ name: 'result', target, screen: 'twist', card: 2 })
+    expect(resultPath(SAMPLE, 'twist', { card: 1 })).toBe('#/twist/sample')
+    expect(resultPath(SAMPLE, 'twist', { card: 2 })).toBe('#/twist/sample?card=2')
+    expect(parseRoute(resultPath(target, 'twist', { card: 2 }))).toEqual({
+      name: 'result',
+      target,
+      screen: 'twist',
+      view: { ...view, card: 2 },
+    })
+  })
+
+  it('이름을 가린 주소를 다시 읽어도 가려져 있다', () => {
+    const changed = { card: 2, hidden: true, paper: 'black' } as const
+
+    expect(resultPath(SAMPLE, 'report', { hidden: true })).toBe('#/report/sample?names=hidden')
+    expect(parseRoute(resultPath(SAMPLE, 'receipt', changed))).toMatchObject({ view: changed })
   })
 })

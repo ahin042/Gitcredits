@@ -1,6 +1,7 @@
 import type { Credits, CreditsTarget, Twist } from '../api/types.ts'
-import type { Screen } from '../routing/route.ts'
+import type { ResultView, Screen } from '../routing/route.ts'
 import { CreditsPage } from './credits/CreditsPage.tsx'
+import { ReceiptPage } from './receipt/ReceiptPage.tsx'
 import { ReportPage } from './report/ReportPage.tsx'
 import { SharePage } from './share/SharePage.tsx'
 import { TitlePage } from './title/TitlePage.tsx'
@@ -9,11 +10,12 @@ import { TwistPage } from './twist/TwistPage.tsx'
 interface CreditsScreenProps {
   target: CreditsTarget
   screen: Screen
+  view: ResultView
   twist: Twist
   credits: Credits
 }
 
-export function CreditsScreen({ target, screen, twist, credits }: CreditsScreenProps) {
+export function CreditsScreen({ target, screen, view, twist, credits }: CreditsScreenProps) {
   switch (screen) {
     case 'title':
       return <TitlePage credits={credits} />
@@ -24,13 +26,8 @@ export function CreditsScreen({ target, screen, twist, credits }: CreditsScreenP
     case 'twist':
       return <TwistPage twist={twist} credits={credits} />
     case 'report':
-      return <ReportPage target={target} credits={credits} />
-    // 영수증은 다음 단계에서 만든다
+      return <ReportPage target={target} hidden={view.hidden} credits={credits} />
     case 'receipt':
-      return (
-        <main style={{ flex: 1, padding: 'var(--page-padding)' }}>
-          <p>아직 준비 중인 화면입니다.</p>
-        </main>
-      )
+      return <ReceiptPage target={target} view={view} credits={credits} />
   }
 }

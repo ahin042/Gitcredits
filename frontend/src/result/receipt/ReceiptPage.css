@@ -1,0 +1,53 @@
+.receipt-page {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 32px;
+  padding: 0 var(--page-padding);
+}
+
+.receipt-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: min(55px, 7dvh) 0 42px;
+}
+
+.receipt-page h1 {
+  font-size: clamp(56px, min(8.1vw, 13dvh), 104px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.receipt-guide {
+  margin: 24px 0 min(59px, 7dvh);
+  color: var(--theme-muted);
+  font-size: 20px;
+}
+
+.receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* 복사한 뒤 글자가 바뀌어도 너비는 그대로다 */
+.receipt-actions .button-outline {
+  min-width: 170px;
+}
+
+.receipt-status {
+  flex: 1;
+  min-height: 44px;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+/* 로고 옆까지 끌어올려 영수증이 화면 전체의 가운데에 오게 한다. 낮은 화면에서도 위아래를 24px씩 비운다 */
+.receipt-page .receipt {
+  align-self: center;
+  margin: -47px 40px 24px -40px;
+}

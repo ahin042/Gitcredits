@@ -8,8 +8,8 @@ function App() {
   if (route.name === 'home') {
     return <HomePage />
   }
-  const { target, screen, card } = route
-  return <ResultPage key={creditsKey(target)} target={target} screen={screen} card={card} />
+  const { target, screen, view } = route
+  return <ResultPage key={creditsKey(target)} target={target} screen={screen} view={view} />
 }
 
 export default App

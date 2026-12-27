@@ -5,13 +5,24 @@ import { ReceiptIcon } from '../../icons/ReceiptIcon.tsx'
 import { resultPath } from '../../routing/route.ts'
 import { Button } from '../../ui/Button.tsx'
 import { TextLink } from '../../ui/TextLink.tsx'
+import { COPY_LABELS, useCopyLink } from '../receipt/useCopyLink.ts'
 import { titleWidth } from '../title/titleContent.ts'
 import { reportContent } from './reportContent.ts'
 import { Ticket } from './Ticket.tsx'
+import { usePrint } from './usePrint.ts'
 import './ReportPage.css'
+import './print.css'
 
-export function ReportPage({ target, credits }: { target: CreditsTarget; credits: Credits }) {
+interface ReportPageProps {
+  target: CreditsTarget
+  hidden: boolean
+  credits: Credits
+}
+
+export function ReportPage({ target, hidden, credits }: ReportPageProps) {
   const { genre, lines, facts } = reportContent(credits)
+  const print = usePrint(`${target.repository ?? target.owner} 기여도 증명서`)
+  const link = useCopyLink(resultPath(target, 'report', { hidden }))
   return (
     <main className="report-page">
       <div className="report-summary">
@@ -35,18 +46,17 @@ export function ReportPage({ target, credits }: { target: CreditsTarget; credits
       </div>
       <div className="report-ticket">
         <Ticket credits={credits} />
-        {/* PDF와 링크 복사는 다음 단계에서 연결한다 */}
         <div className="report-actions">
-          <Button disabled>
+          <Button onClick={print}>
             <ReceiptIcon size={18} />
             수행평가용 PDF 받기
           </Button>
-          <Button look="outline" disabled>
+          <Button look="outline" onClick={() => void link.copy()}>
             <LinkIcon size={18} />
-            링크 복사
+            <span aria-live="polite">{COPY_LABELS[link.status]}</span>
           </Button>
         </div>
-        <TextLink href={resultPath(target, 'receipt')}>영수증 이미지로 공유하기</TextLink>
+        <TextLink href={resultPath(target, 'receipt', { hidden })}>영수증 이미지로 공유하기</TextLink>
       </div>
     </main>
   )
