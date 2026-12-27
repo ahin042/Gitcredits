@@ -1,4 +1,4 @@
-import type { Credits, Genre } from '../../api/types.ts'
+import type { CastMember, Credits, Genre } from '../../api/types.ts'
 import { count, shorten } from '../../text/format.ts'
 
 export type TitleTheme = 'white' | 'ink' | 'yellow'
@@ -86,18 +86,28 @@ function sumOfTop({ cast }: Credits, members: number): number {
   return cast.slice(0, members).reduce((sum, member) => sum + member.count, 0)
 }
 
-// 분량이 40% 이상이라 늘 화면에 보이는 8명 안에 있다
-function latecomerDetail({ cast, periods }: Credits): string {
-  const latecomer = cast.find((member) => member.role === 'TWIST_LEAD') ?? cast[0]
-  const absent = latecomer.counts.findIndex((commits) => commits > 0)
-  const unit = periods[0].endsWith('월') ? '달' : '주'
-  return `${absent}${unit} 동안 없던 사람이 ${count(latecomer.count)}회를 커밋했습니다.`
+// 분량이 40% 이상이라 늘 화면에 보이는 8명 안에 있다. absent는 처음 나타나기 전까지 비어 있던 칸 수다
+export function latecomerOf({ cast, periods }: Credits): { member: CastMember; absent: number; unit: '주' | '달' } {
+  const member = cast.find(({ role }) => role === 'TWIST_LEAD') ?? cast[0]
+  return {
+    member,
+    absent: member.counts.findIndex((commits) => commits > 0),
+    unit: periods[0].endsWith('월') ? '달' : '주',
+  }
+}
+
+function latecomerDetail(credits: Credits): string {
+  const { member, absent, unit } = latecomerOf(credits)
+  return `${absent}${unit} 동안 없던 사람이 ${count(member.count)}회를 커밋했습니다.`
 }
 
 // 자간을 줄인 굵은 글자의 폭(em). 넘치지 않는 글자 크기를 CSS에서 계산할 때 쓴다
 function widthOf(character: string): number {
   if (/[ ,.]/.test(character)) {
     return 0.22
+  }
+  if (character === '%') {
+    return 0.95
   }
   return /\d/.test(character) ? 0.57 : 0.86
 }
