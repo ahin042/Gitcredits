@@ -37,6 +37,21 @@ describe('hideNames', () => {
     expect(hideNames(creditsOf(twistOf('SOLO_REPOSITORY', '정솔', []))).twists[0].member).toBe('다른 팀원')
   })
 
+  it('내 이름은 남기고 나머지는 원래 번호로 가린다', () => {
+    const { cast, twists } = hideNames(
+      creditsOf(twistOf('TWO_DID_ALL', null, NAMES), twistOf('LATECOMER', '이바다', ['1주']), twistOf('LAST_NAME', '정솔', [])),
+      '이바다',
+    )
+
+    expect(cast.map(({ name }) => name)).toEqual(['팀원 1', '이바다', '팀원 3'])
+    expect(twists[0].bars.map(({ label }) => label)).toEqual(['팀원 1', '이바다', '팀원 3'])
+    expect(twists.map(({ member }) => member)).toEqual([null, '이바다', '팀원 11'])
+  })
+
+  it('내 이름이 결과에 없으면 모두 가린다', () => {
+    expect(hideNames(creditsOf(), '한별').cast.map(({ name }) => name)).toEqual(['팀원 1', '팀원 2', '팀원 3'])
+  })
+
   it('원래 결과는 바꾸지 않는다', () => {
     const credits = creditsOf(twistOf('TWO_DID_ALL', null, NAMES))
     hideNames(credits)
