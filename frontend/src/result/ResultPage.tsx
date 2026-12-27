@@ -7,7 +7,6 @@ import { EmptyPage } from '../status/EmptyPage.tsx'
 import { ErrorPage } from '../status/ErrorPage.tsx'
 import { LoadingPage } from '../status/LoadingPage.tsx'
 import { CreditsScreen } from './CreditsScreen.tsx'
-import { hideNames } from './receipt/hideNames.ts'
 import { reportNote } from './report/reportContent.ts'
 import { ScreenNav } from './ScreenNav.tsx'
 import { titleThemeOf } from './title/titleContent.ts'
@@ -39,28 +38,18 @@ export function ResultPage({ target, screen, view }: ResultPageProps) {
     )
   }
 
-  // 이름은 여기서 한 번만 가려 어느 화면에도 남지 않게 한다
-  const credits = view.hidden ? hideNames(result.credits, view.me) : result.credits
+  const { credits } = result
   // 주소의 장이 실제보다 많으면 마지막 장을 보여준다
   const shownCard = Math.min(view.card, credits.twists.length)
   const twist = credits.twists[shownCard - 1]
   return (
     <div className="result" data-theme={themeOf(screen, view, credits.genre, twist)}>
       <Logo />
-      <CreditsScreen
-        target={target}
-        screen={screen}
-        view={view}
-        twist={twist}
-        credits={credits}
-        names={result.credits.cast.map(({ name }) => name)}
-      />
+      <CreditsScreen target={target} screen={screen} view={view} twist={twist} credits={credits} />
       {screen !== 'receipt' && (
         <ScreenNav
           target={target}
           screen={screen}
-          hidden={view.hidden}
-          me={view.me}
           nextTwist={shownCard < credits.twists.length ? shownCard + 1 : null}
           note={screen === 'report' ? reportNote(credits) : null}
         />

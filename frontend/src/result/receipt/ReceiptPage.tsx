@@ -14,17 +14,14 @@ import './ReceiptPage.css'
 interface ReceiptPageProps {
   target: CreditsTarget
   view: ResultView
-  // 이름을 가렸으면 이미 번호로 바뀐 결과다
   credits: Credits
-  // 가리기 전 이름. credits의 cast와 같은 순서다
-  names: string[]
 }
 
-export function ReceiptPage({ target, view, credits, names }: ReceiptPageProps) {
-  const { paper, hidden, me } = view
+export function ReceiptPage({ target, view, credits }: ReceiptPageProps) {
+  const { paper } = view
   const content = receiptContent(credits)
   const image = useSaveImage(content, paper, `gitcredits-${target.repository ?? target.owner}.png`)
-  const link = useCopyLink(resultPath(target, 'receipt', { paper, hidden, me }))
+  const link = useCopyLink(resultPath(target, 'receipt', { paper }))
   return (
     <main className="receipt-page">
       <div className="receipt-text">
@@ -36,11 +33,8 @@ export function ReceiptPage({ target, view, credits, names }: ReceiptPageProps) 
         <p className="receipt-guide">이미지로 저장해서 단톡방에 올리세요.</p>
         <ReceiptOptions
           paper={paper}
-          hidden={hidden}
-          me={me}
-          names={names}
           // 고를 때마다 뒤로 가기가 쌓이지 않게 지금 주소를 바꾼다
-          onChange={(next) => window.location.replace(resultPath(target, 'receipt', next))}
+          onChange={(next) => window.location.replace(resultPath(target, 'receipt', { paper: next }))}
         />
         <div className="receipt-actions">
           <Button disabled={image.status === 'saving'} onClick={() => void image.save()}>
@@ -56,7 +50,7 @@ export function ReceiptPage({ target, view, credits, names }: ReceiptPageProps) 
           {image.status === 'failed' && '이미지를 만들지 못했습니다. 다시 눌러 주세요.'}
           {link.status === 'failed' && '링크를 복사하지 못했습니다. 주소창의 주소를 복사해 주세요.'}
         </p>
-        <TextLink href={resultPath(target, 'report', { hidden, me })}>리포트로 돌아가기</TextLink>
+        <TextLink href={resultPath(target, 'report')}>리포트로 돌아가기</TextLink>
       </div>
       <Receipt content={content} paper={paper} />
     </main>

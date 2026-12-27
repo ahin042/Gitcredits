@@ -16,24 +16,21 @@ const TABS: { screen: Screen; label: string }[] = [
 interface ScreenNavProps {
   target: CreditsTarget
   screen: Screen
-  // 이름을 가린 채로 화면을 옮긴다
-  hidden: boolean
-  me: string | null
   // 아직 안 본 반전 장. 없으면 null이다
   nextTwist: number | null
   note: string | null
 }
 
-export function ScreenNav({ target, screen, hidden, me, nextTwist, note }: ScreenNavProps) {
+export function ScreenNav({ target, screen, nextTwist, note }: ScreenNavProps) {
   const next = nextOf(screen, nextTwist)
-  const nextPath = next && resultPath(target, next.screen, { card: next.card, hidden, me })
+  const nextPath = next && resultPath(target, next.screen, { card: next.card })
   return (
     <footer className="screen-nav" data-screen={screen}>
       <nav className="screen-tabs" aria-label="화면 이동">
         {TABS.map((tab) => (
           <a
             key={tab.screen}
-            href={resultPath(target, tab.screen, { hidden, me })}
+            href={resultPath(target, tab.screen)}
             aria-current={tab.screen === screen ? 'page' : undefined}
           >
             {tab.label}

@@ -13,11 +13,9 @@ interface CreditsScreenProps {
   view: ResultView
   twist: Twist
   credits: Credits
-  // 가리기 전 이름. credits의 cast와 같은 순서다
-  names: string[]
 }
 
-export function CreditsScreen({ target, screen, view, twist, credits, names }: CreditsScreenProps) {
+export function CreditsScreen({ target, screen, view, twist, credits }: CreditsScreenProps) {
   switch (screen) {
     case 'title':
       return <TitlePage credits={credits} />
@@ -29,8 +27,8 @@ export function CreditsScreen({ target, screen, view, twist, credits, names }: C
       // 다음 장으로 넘겨도 처음부터 재생한다
       return <TwistPage key={view.card} twist={twist} credits={credits} />
     case 'report':
-      return <ReportPage target={target} hidden={view.hidden} me={view.me} credits={credits} />
+      return <ReportPage target={target} credits={credits} />
     case 'receipt':
-      return <ReceiptPage target={target} view={view} credits={credits} names={names} />
+      return <ReceiptPage target={target} view={view} credits={credits} />
   }
 }
