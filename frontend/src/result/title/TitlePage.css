@@ -47,3 +47,33 @@
   flex: none;
   margin: 74px 16px 0 24px;
 }
+
+/* 휴대폰에서는 클래퍼보드를 제목 아래 남는 자리 가운데에 둔다 */
+@media (width < 900px) {
+  .title-page {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 40px;
+  }
+
+  .title-heading {
+    font-size: 18px;
+  }
+
+  .title-page h1 {
+    font-size: min(120px, 84vw / var(--title-width));
+  }
+
+  .title-detail {
+    font-size: 18px;
+  }
+
+  .title-clapper {
+    margin: auto;
+    padding: 48px 0 24px;
+  }
+
+  .clapper-board .icon {
+    width: min(240px, 56vw);
+  }
+}
