@@ -2,6 +2,7 @@ import { useState, type SubmitEvent } from 'react'
 import { loadCredits } from '../api/creditsStore.ts'
 import { Logo } from '../layout/Logo.tsx'
 import { resultPath, SAMPLE } from '../routing/route.ts'
+import { RisingText } from '../text/RisingText.tsx'
 import { Button } from '../ui/Button.tsx'
 import { TextLink } from '../ui/TextLink.tsx'
 import { HeroCredits } from './HeroCredits.tsx'
@@ -34,9 +35,7 @@ export function HomePage() {
         <Logo />
         <main className="home-main">
           <h1 className="home-title">
-            우리 팀플이
-            <br />
-            영화라면
+            <RisingText lines={['우리 팀플이', '영화라면']} durationMs={900} />
           </h1>
           <p className="home-description">팀 저장소의 기여도를 영화 엔딩 크레딧으로 틀어드립니다.</p>
           <form className="home-form" onSubmit={submit} aria-busy={opening} noValidate>

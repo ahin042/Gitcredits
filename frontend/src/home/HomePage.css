@@ -17,6 +17,8 @@
 }
 
 .home-title {
+  --rise: 60px;
+
   font-size: min(84px, 6.5625vw);
   font-weight: 700;
   line-height: 1.18;
@@ -26,14 +28,18 @@
   margin-top: 28px;
   color: var(--theme-muted);
   font-size: 18px;
+  animation: rise 500ms ease-out 750ms backwards;
 }
 
 .home-form {
+  --rise: 20px;
+
   position: relative;
   display: flex;
   width: min(466px, 100%);
   height: 60px;
   margin-top: 47px;
+  animation: rise 600ms ease-out 950ms backwards;
 }
 
 .home-form:focus-within {
@@ -103,6 +109,7 @@
 
 .home-sample {
   margin-top: 24px;
+  animation: rise 500ms ease-out 1150ms backwards;
 }
 
 .home-footer {
