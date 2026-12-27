@@ -1,0 +1,109 @@
+.twist-chart {
+  display: grid;
+  /* 막대가 몇 개 없어도 지나치게 넓어지지 않게 한다 */
+  grid-auto-columns: minmax(0, 102px);
+  grid-auto-flow: column;
+  gap: 10px;
+  justify-content: end;
+  height: min(560px, 70dvh);
+  margin: 0;
+  padding: 60px 0 0;
+  list-style: none;
+}
+
+.twist-chart[data-dense='true'] {
+  gap: 4px;
+}
+
+.twist-chart li {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 50px;
+}
+
+.twist-bar {
+  position: relative;
+  align-self: end;
+  background: var(--theme-rule);
+}
+
+[data-highlighted='true'] .twist-bar {
+  background: var(--theme-icon);
+}
+
+.twist-count {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  translate: -50%;
+}
+
+/* 숫자를 하나만 쓸 때는 강조한 막대와 같은 색으로 크게 쓴다 */
+[data-dense='true'] .twist-count {
+  color: var(--theme-icon);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.twist-label {
+  justify-self: center;
+  max-width: 100%;
+  margin-top: 10px;
+  overflow: hidden;
+  color: var(--theme-muted);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-dense='true'] .twist-label {
+  max-width: none;
+  font-size: 14px;
+}
+
+/* 좁아서 쓰지 못한 값도 화면 낭독기는 읽는다 */
+.twist-chart [data-quiet='true'] {
+  opacity: 0;
+}
+
+.twist-list {
+  --twist-row: #efefef;
+
+  display: grid;
+  gap: 12px;
+  width: min(300px, 100%);
+  height: min(564px, 70.5dvh);
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+[data-theme='ink'] .twist-list {
+  --twist-row: #2a2a2a;
+}
+
+.twist-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-height: 60px;
+  padding: 0 20px;
+  background: var(--twist-row);
+  font-size: 18px;
+}
+
+.twist-list [data-highlighted='true'] {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.twist-list[data-dense='true'] {
+  gap: 5px;
+}
+
+.twist-list[data-dense='true'] li {
+  font-size: 15px;
+}
