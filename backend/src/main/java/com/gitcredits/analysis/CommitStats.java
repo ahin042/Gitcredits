@@ -53,7 +53,7 @@ public record CommitStats(
         return isAtLeast(count, total, percent);
     }
 
-    double percent(int count) {
+    public double percent(int count) {
         return percent(count, total);
     }
 
