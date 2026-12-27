@@ -1,0 +1,29 @@
+.screen-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+  padding: 0 var(--page-padding) 28px;
+}
+
+.screen-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  font-size: 15px;
+}
+
+.screen-tabs a {
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  color: var(--theme-muted);
+  text-decoration: none;
+}
+
+.screen-tabs a[aria-current] {
+  border-color: currentcolor;
+  color: var(--theme-fg);
+  font-weight: 600;
+}
