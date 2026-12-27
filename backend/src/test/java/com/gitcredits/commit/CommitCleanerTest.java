@@ -27,7 +27,9 @@ class CommitCleanerTest {
                 commit(new Author(null, null, null, "Renovate[bot]"), TIME, "2"),
                 commit(new Author(null, null, "1+helper[bot]@users.noreply.github.com", "helper"), TIME, "3"),
                 commit(new Author("actions-user", null, null, null), TIME, "4"),
-                commit(new Author(null, null, null, "github-actions"), TIME, "5")))).isEmpty();
+                commit(new Author(null, null, null, "github-actions"), TIME, "5"),
+                commit(new Author(null, null, null, "Cursor Agent"), TIME, "6"),
+                commit(new Author(null, null, "CursorAgent@cursor.com", "helper"), TIME, "7")))).isEmpty();
     }
 
     @Test
