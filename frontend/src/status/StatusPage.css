@@ -1,0 +1,29 @@
+.status {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.status-main {
+  padding: 65px var(--page-padding);
+}
+
+.status-main h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.status-main p {
+  margin-top: 28px;
+  color: var(--theme-muted);
+  font-size: 18px;
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  align-items: center;
+  margin-top: 40px;
+}
