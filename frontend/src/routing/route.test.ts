@@ -14,6 +14,7 @@ describe('parseRoute', () => {
       name: 'result',
       target: { owner: 'sample-team', repository: null },
       screen: 'share',
+      card: 1,
     })
   })
 
@@ -22,7 +23,21 @@ describe('parseRoute', () => {
       name: 'result',
       target: { owner: 'sample-team', repository: 'report' },
       screen: 'twist',
+      card: 1,
     })
+  })
+
+  it('반전은 몇 번째 장인지 읽는다', () => {
+    expect(parseRoute('#/twist/sample-team?card=2')).toEqual({
+      name: 'result',
+      target: { owner: 'sample-team', repository: null },
+      screen: 'twist',
+      card: 2,
+    })
+  })
+
+  it.each(['?', '?card=', '?card=0', '?card=-1', '?card=1.5', '?card=two'])('잘못된 장 "%s"는 첫 장이다', (query) => {
+    expect(parseRoute(`#/twist/sample-team${query}`)).toMatchObject({ card: 1 })
   })
 })
 
@@ -35,6 +50,14 @@ describe('resultPath', () => {
   it.each(SCREENS)('%s 화면 주소를 다시 읽으면 같은 값이 나온다', (screen) => {
     const target = { owner: 'sample-team', repository: 'a/b c' }
 
-    expect(parseRoute(resultPath(target, screen))).toEqual({ name: 'result', target, screen })
+    expect(parseRoute(resultPath(target, screen))).toEqual({ name: 'result', target, screen, card: 1 })
+  })
+
+  it('두 번째 장부터 주소에 넣는다', () => {
+    const target = { owner: 'sample-team', repository: 'a?card=3' }
+
+    expect(resultPath(SAMPLE, 'twist', 1)).toBe('#/twist/sample')
+    expect(resultPath(SAMPLE, 'twist', 2)).toBe('#/twist/sample?card=2')
+    expect(parseRoute(resultPath(target, 'twist', 2))).toEqual({ name: 'result', target, screen: 'twist', card: 2 })
   })
 })
