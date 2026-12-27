@@ -73,8 +73,8 @@ describe('receiptContent', () => {
     expect(contentOf({ memberCount: 1, cast: castOf('LEAD') }).notes).toEqual(['교환할 팀원이 없습니다.'])
   })
 
-  it('3,000개만 셌으면 알린다', () => {
-    expect(contentOf({ limited: true }).notes[0]).toBe('최근 3,000개만 셌습니다.')
+  it('10,000개만 셌으면 알린다', () => {
+    expect(contentOf({ limited: true }).notes[0]).toBe('최근 10,000개만 셌습니다.')
   })
 })
 

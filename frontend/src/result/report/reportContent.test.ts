@@ -95,7 +95,7 @@ describe('reportNote', () => {
   })
 
   it('커밋이 너무 많았으면 최신 것만 셌다고 알려준다', () => {
-    expect(reportNote({ limited: true } as Credits)).toBe(`${note} 최근 3,000개만 셌습니다.`)
+    expect(reportNote({ limited: true } as Credits)).toBe(`${note} 최근 10,000개만 셌습니다.`)
   })
 })
 
