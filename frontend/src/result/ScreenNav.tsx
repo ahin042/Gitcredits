@@ -1,5 +1,6 @@
 import type { CreditsTarget } from '../api/types.ts'
 import { resultPath, type Screen } from '../routing/route.ts'
+import { markNext } from '../routing/transition.ts'
 import { ButtonLink } from '../ui/Button.tsx'
 import './ScreenNav.css'
 
@@ -24,8 +25,9 @@ interface ScreenNavProps {
 
 export function ScreenNav({ target, screen, hidden, nextTwist, note }: ScreenNavProps) {
   const next = nextOf(screen, nextTwist)
+  const nextPath = next && resultPath(target, next.screen, { card: next.card, hidden })
   return (
-    <footer className="screen-nav">
+    <footer className="screen-nav" data-screen={screen}>
       <nav className="screen-tabs" aria-label="화면 이동">
         {TABS.map((tab) => (
           <a
@@ -38,8 +40,10 @@ export function ScreenNav({ target, screen, hidden, nextTwist, note }: ScreenNav
         ))}
       </nav>
       {note && <p className="screen-note">{note}</p>}
-      {next && (
-        <ButtonLink href={resultPath(target, next.screen, { card: next.card, hidden })}>{next.label} 보기</ButtonLink>
+      {next && nextPath && (
+        <ButtonLink href={nextPath} onClick={() => markNext(nextPath)}>
+          {next.label} 보기
+        </ButtonLink>
       )}
     </footer>
   )

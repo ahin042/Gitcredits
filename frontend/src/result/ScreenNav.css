@@ -34,3 +34,20 @@
   color: var(--theme-muted);
   font-size: 14px;
 }
+
+/* 앞의 내용이 다 나온 뒤에 나타난다. 투명한 동안에도 누를 수 있다 */
+.screen-nav[data-screen='title'] .button {
+  animation: rise 500ms ease-out 1600ms backwards;
+}
+
+.screen-nav[data-screen='credits'] :is(.screen-tabs, .button) {
+  animation: fade 350ms ease-out 3900ms backwards;
+}
+
+.screen-nav[data-screen='twist'] .button {
+  animation: rise 500ms ease-out 2400ms backwards;
+}
+
+.screen-nav[data-screen='report'] .screen-note {
+  animation: fade 350ms ease-out 2650ms backwards;
+}
