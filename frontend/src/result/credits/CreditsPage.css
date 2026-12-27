@@ -75,3 +75,42 @@
   grid-column: 3 / -1;
   margin-left: 37px;
 }
+
+/* 휴대폰에서는 커밋 수를 이름 아래에 쓴다 */
+@media (width < 900px) {
+  .credits-page {
+    padding-top: 32px;
+  }
+
+  .credits-page ul {
+    gap: 20px;
+    margin-left: 0;
+  }
+
+  .credits-page li {
+    grid-template-columns: 30px 64px minmax(0, 1fr);
+  }
+
+  .credits-role {
+    font-size: 15px;
+  }
+
+  .credits-page strong {
+    margin-left: 24px;
+    font-size: 22px;
+  }
+
+  .credits-page .credits-big strong {
+    font-size: 44px;
+  }
+
+  .credits-page .credits-big .credits-long {
+    font-size: 30px;
+  }
+
+  .credits-page .credits-detail {
+    grid-column: 3;
+    margin-left: 24px;
+    font-size: 14px;
+  }
+}
