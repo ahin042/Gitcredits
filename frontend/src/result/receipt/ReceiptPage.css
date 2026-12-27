@@ -123,3 +123,57 @@
     rotate: -0.5deg;
   }
 }
+
+/* 휴대폰에서는 제목, 영수증, 고르는 칸, 버튼 순서로 쌓는다 */
+@media (width < 900px) {
+  .receipt-page {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: flex-start;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .receipt-text {
+    display: contents;
+  }
+
+  .receipt-page h1 {
+    font-size: min(104px, 16vw);
+  }
+
+  .receipt-guide {
+    margin: 12px 0 28px;
+    font-size: 16px;
+  }
+
+  .receipt-page .receipt {
+    --print-from: calc(-100% - 440px);
+
+    margin: 0;
+  }
+
+  .receipt-page :is(.receipt-options, .receipt-actions, .receipt-status, .text-link) {
+    order: 1;
+  }
+
+  .receipt-page .receipt-options {
+    margin-top: 28px;
+  }
+
+  .receipt-actions {
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .receipt-actions .button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  .receipt-status {
+    flex: none;
+  }
+}
