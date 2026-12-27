@@ -4,6 +4,8 @@
 
 GitHub 조직이나 저장소 주소를 입력하면 팀원별 커밋 기록을 영화 엔딩 크레딧처럼 보여주는 웹사이트입니다.
 
+**[gitcredits.vercel.app](https://gitcredits.vercel.app)에서 우리 팀 크레딧 보기**
+
 ![첫 화면](docs/images/home.png)
 
 ## 이용 흐름
